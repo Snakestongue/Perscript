@@ -171,20 +171,20 @@ function Header() {
                             <strong>Write, run, and fix robot code</strong>
                           </div>
                           <div className="nav-mega-items">
-                            <Link to="/program#lesson-basics">
+                            <Link to="/program#lesson-basics/">
                               <strong>FRC Basics</strong>
                               <span>Start with constants, objects, methods, and constructors with FRC libraries.</span>
                             </Link>
-                            <Link to="/program#lesson-command-based">
+                            <Link to="/program#lesson-command-based/">
                               <strong>Command based</strong>
                               <span>Build commands, triggers, and command-based robot flows.</span>
                             </Link>
-                            <Link to="/program#lesson-difficult">
+                            <Link to="/program#lesson-difficult/">
                               <strong>Difficult Problems</strong>
                               <span>Long questions using hardware and commands.</span>
                             </Link>
                           </div>
-                          <Link className="nav-mega-cta" to="/program">
+                          <Link className="nav-mega-cta" to="/program/">
                             Open practice <span aria-hidden="true">→</span>
                           </Link>
                         </div>

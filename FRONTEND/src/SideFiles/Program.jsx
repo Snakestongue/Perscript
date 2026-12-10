@@ -21,7 +21,9 @@ const exerciseGroups = [
   { id: "lesson-command-based", label: "Command based", problems: problems.slice(16, 22) },
   { id: "lesson-difficult", label: "Difficult", problems: problems.slice(22, 27) },
   { id: "lesson-V3", label: "V3 Commands", problems: problems.slice(27, 31) },
-  { id: "lesson-spark-max", label: "SparkMax", problems: problems.slice(31, 34) },
+  { id: "lesson-spark-max", label: "SparkMax", problems: problems.slice(31, 33) },
+  { id: "lesson-vision", label: "Vision", problems: problems.slice(33, 36) },
+
 ];
 
 const languages = [

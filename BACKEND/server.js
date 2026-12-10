@@ -5,10 +5,9 @@ import { fileURLToPath } from "url"
 import { dirname} from "path"
 import router from "./routes.js"
 import dotenv from "dotenv"
-import connectDB from "./database.js"
 import { prisma } from "./prisma.js";
 import { clerkMiddleware } from "@clerk/express";
-
+import { connectDB, connectDBM } from "./database.js";
 const __filename =fileURLToPath(import.meta.url)
 const __dirname =dirname(__filename)
 let app = express();
@@ -30,7 +29,8 @@ app.get("/", (req, res) => {
 let startServer = async ()=>{
     try {
         await connectDB();
-        await prisma.$connect();
+       // await prisma.$connect();
+        await connectDBM(); 
         console.log("PostgreSQL connected through Prisma!");
         app.listen(9000, () => {
             console.log("Currently Running <>!? ");

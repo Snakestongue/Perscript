@@ -53,25 +53,25 @@ function RoutesPage() {
           <Suspense fallback={<main className="route-loading" aria-live="polite">Loading practice tools…</main>}>
             <Routes>
               <Route path="/" element={<App />} />
-              <Route path="/debug" element={<Bug />} />
-              <Route path="/debug/:language/:difficulty" element={<Bug />} />
-              <Route path="/debug/:language/:difficulty/:problemId" element={<Bug />} />
-              <Route path="/PP" element={<PP />} />
-              <Route path="/Sug" element={<Sug />} />
+              <Route path="/debug/" element={<Bug />} />
+              <Route path="/debug/:language/:difficulty/" element={<Bug />} />
+              <Route path="/debug/:language/:difficulty/:problemId/" element={<Bug />} />
+              <Route path="/PP/" element={<PP />} />
+              <Route path="/Sug/" element={<Sug />} />
 
-              <Route path="/tut" element={<Tut />} />
-              <Route path="/tut/oop" element={<Tut section="oop" />} />
-              <Route path="/tut/motors" element={<Tut section="motors" />} />
-              <Route path="/tut/robot-structure" element={<Tut section="structure" />} />
+              <Route path="/tut/" element={<Tut />} />
+              <Route path="/tut/oop/" element={<Tut section="oop" />} />
+              <Route path="/tut/motors/" element={<Tut section="motors" />} />
+              <Route path="/tut/robot-structure/" element={<Tut section="structure" />} />
 
-              <Route path="/program/:lang/:problemLink" element={<Program />} />
-              <Route path="/program" element={<Program />} />
-              <Route path="/program/pid-tuning" element={<Program />} />
-              <Route path="/program/elastic" element={<Program />} />
-              <Route path="/program/desktop" element={<Program />} />
-              <Route path="/lab" element={<div style={{ position: "fixed", inset: 0, zIndex: 200, background: "#09090b" }}><LabDesktop /></div>} />
-              <Route path="/daily" element={<Daily />} />
-              <Route path="/tune" element={<Tune />} />
+              <Route path="/program/:lang/:problemLink/" element={<Program />} />
+              <Route path="/program/" element={<Program />} />
+              <Route path="/program/pid-tuning/" element={<Program />} />
+              <Route path="/program/elastic/" element={<Program />} />
+              <Route path="/program/desktop/" element={<Program />} />
+              <Route path="/lab/" element={<div style={{ position: "fixed", inset: 0, zIndex: 200, background: "#09090b" }}><LabDesktop /></div>} />
+              <Route path="/daily/" element={<Daily />} />
+              <Route path="/tune/" element={<Tune />} />
             </Routes>
           </Suspense>
         </div>
