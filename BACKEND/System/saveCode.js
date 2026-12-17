@@ -1,5 +1,5 @@
 
-import { prisma } from "../prisma.js";
+import prisma from "../prisma.js";
 import { getAuth } from "@clerk/express";
 export const getSavedCode = async (req, res) => {
     try {

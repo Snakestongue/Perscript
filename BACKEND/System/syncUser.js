@@ -1,6 +1,6 @@
 
 import { clerkClient, getAuth } from "@clerk/express";
-import { prisma } from "../prisma.js";
+import prisma from "../prisma.js";
 export const syncUser = async (req, res) => {
     try {
         const { isAuthenticated, userId } = getAuth(req);
