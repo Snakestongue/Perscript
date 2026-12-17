@@ -1,4 +1,4 @@
-import { prisma } from "../prisma.js";
+import prisma from "../prisma.js";
 let addTeamNum = async (req, res) => {
   try {
     const { numReq } = req.body;
