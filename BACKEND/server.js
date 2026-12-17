@@ -5,7 +5,7 @@ import { fileURLToPath } from "url"
 import { dirname} from "path"
 import router from "./routes.js"
 import dotenv from "dotenv"
-import prisma from "../prisma.js";
+//import prisma from "./prisma.js";
 import { clerkMiddleware } from "@clerk/express";
 import { connectDB, connectDBM } from "./database.js";
 const __filename =fileURLToPath(import.meta.url)

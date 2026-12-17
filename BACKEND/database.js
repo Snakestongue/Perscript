@@ -1,5 +1,5 @@
 import mongoose from "mongoose"
-import prisma from "../prisma.js";
+import prisma from "./prisma.js";
 export const connectDBM = async() =>{
     try{
         const connectInstance =await mongoose.connect
