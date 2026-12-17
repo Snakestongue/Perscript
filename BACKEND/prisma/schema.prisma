@@ -57,3 +57,62 @@ model TeamNumber{
   updatedAt  DateTime @updatedAt
 }
 
+
+model Course {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  description String
+  level       String  
+  language    String   @default("Java")
+  order       Int      @default(0)
+
+  lessons     Lesson[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Lesson {
+  id          String   @id @default(cuid())
+  courseId    String
+  title       String
+  slug        String
+  description String
+  content     String   @db.Text
+  order       Int      @default(0)
+  duration    Int      @default(10)
+
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  prerequisites LessonPrerequisite[] @relation("LessonPrerequisites")
+  unlocks       LessonPrerequisite[] @relation("LessonUnlocks")
+
+  completions LessonCompletion[]
+
+  @@unique([courseId, slug])
+  @@index([courseId, order])
+}
+
+model LessonPrerequisite {
+  lessonId      String
+  prerequisiteId String
+
+  lesson Lesson @relation("LessonPrerequisites", fields: [lessonId], references: [id], onDelete: Cascade)
+  prerequisite Lesson @relation("LessonUnlocks", fields: [prerequisiteId], references: [id], onDelete: Cascade)
+
+  @@id([lessonId, prerequisiteId])
+}
+
+model LessonCompletion {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonId    String
+  completedAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@index([userId])
+}

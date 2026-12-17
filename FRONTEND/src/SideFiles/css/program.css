@@ -1,0 +1,659 @@
+
+/* =========================================
+   PERSCRIPT - NEW PRACTICE WORKSPACE
+========================================= */
+
+.practice-page {
+  --workspace-accent: #7AADFF;
+  --workspace-bg: #09090B;
+  --workspace-panel: #111114;
+  --workspace-border: #29292E;
+  --workspace-text: #EDEDEF;
+  --workspace-muted: #92929A;
+
+  background: var(--workspace-bg);
+  color: var(--workspace-text);
+}
+
+/* Main three-column layout */
+
+.workspace-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(230px, 23fr)
+    minmax(0, 57fr)
+    minmax(220px, 20fr);
+
+  gap: 0;
+  width: 100%;
+  min-height: calc(100vh - 130px);
+  max-width: 1900px;
+  margin: 0 auto;
+  border-top: 1px solid var(--workspace-border);
+}
+
+/* =========================================
+   LEFT PANEL - INSTRUCTIONS
+========================================= */
+
+.workspace-instructions {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 28px 22px 20px;
+  border-right: 1px solid var(--workspace-border);
+  background: var(--workspace-panel);
+}
+
+.instruction-top {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.back-to-problems {
+  width: fit-content;
+  color: var(--workspace-muted);
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.back-to-problems:hover {
+  color: var(--workspace-accent);
+}
+
+.exercise-number {
+  color: var(--workspace-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.instruction-top h1 {
+  margin: 0;
+  font-size: clamp(23px, 2vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.exercise-description {
+  margin: 0;
+  color: #B4B4BB;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.instruction-requirements {
+  margin-top: 35px;
+  padding-top: 22px;
+  border-top: 1px solid var(--workspace-border);
+}
+
+.instruction-requirements h2 {
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.instruction-requirements ol {
+  padding-left: 20px;
+  margin: 0;
+  color: #B4B4BB;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.instruction-requirements li {
+  padding-left: 4px;
+  margin-bottom: 7px;
+}
+
+.instruction-requirements p {
+  color: var(--workspace-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.instruction-hint {
+  margin-top: 24px;
+  padding: 14px;
+  border: 1px solid var(--workspace-border);
+  border-radius: 7px;
+}
+
+.instruction-hint button {
+  color: var(--workspace-accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.instruction-hint p {
+  margin: 12px 0 0;
+  color: #B4B4BB;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.instruction-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 30px;
+}
+
+.instruction-navigation > span {
+  color: var(--workspace-muted);
+  font-size: 11px;
+}
+
+.instruction-navigation > div {
+  display: flex;
+  gap: 8px;
+}
+
+.instruction-navigation button {
+  flex: 1;
+  padding: 9px;
+  border: 1px solid var(--workspace-border);
+  border-radius: 5px;
+  color: #D4D4DA;
+  font-size: 12px;
+}
+
+.instruction-navigation button:hover:not(:disabled) {
+  border-color: var(--workspace-accent);
+}
+
+.instruction-navigation button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   CENTER PANEL - EDITOR
+========================================= */
+
+.workspace-editor {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 18px;
+  background: var(--workspace-bg);
+}
+
+.editor-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 43px;
+  padding: 0 14px;
+  border: 1px solid var(--workspace-border);
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  background: #141417;
+}
+
+.editor-file {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #C6C6CD;
+  font-size: 12px;
+}
+
+.file-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--workspace-accent);
+}
+
+.editor-language select {
+  padding: 5px 10px;
+  border: 1px solid var(--workspace-border);
+  border-radius: 5px;
+  background: #202024;
+  color: #DADAE0;
+  font-size: 12px;
+  outline: none;
+}
+
+.editor-language select:focus {
+  border-color: var(--workspace-accent);
+}
+
+.workspace-editor-frame {
+  flex: 1;
+  min-height: 420px;
+  overflow: hidden;
+  border: 1px solid #343A47;
+  border-radius: 0 0 7px 7px;
+  background: #0B0B0D;
+}
+
+.workspace-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.toolbar-left,
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.workspace-toolbar button {
+  padding: 10px 13px;
+  border: 1px solid #39393F;
+  border-radius: 6px;
+  background: transparent;
+  color: #BDBDC4;
+  font-size: 11px;
+  transition: 0.2s;
+}
+
+.workspace-toolbar button:hover {
+  border-color: var(--workspace-accent);
+  color: white;
+}
+
+.workspace-toolbar .run-checks-button {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent);
+  color: #10141B;
+  font-weight: 650;
+}
+
+.workspace-toolbar .run-checks-button:hover {
+  background: #94B9FF;
+  color: #10141B;
+}
+
+/* =========================================
+   RIGHT PANEL - WORKSPACE
+========================================= */
+
+.workspace-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 22px 14px;
+  border-left: 1px solid var(--workspace-border);
+  background: var(--workspace-panel);
+}
+
+.workspace-panel {
+  padding: 14px;
+  border: 1px solid var(--workspace-border);
+  border-radius: 7px;
+  background: #151519;
+}
+
+.workspace-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--workspace-border);
+}
+
+.workspace-panel-heading h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.workspace-panel-heading span {
+  color: var(--workspace-muted);
+  font-size: 10px;
+}
+
+.workspace-panel-content {
+  min-height: 75px;
+  padding: 13px 0;
+}
+
+.workspace-empty {
+  margin: 0;
+  color: var(--workspace-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.workspace-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.workspace-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #BDBDC4;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.workspace-check-list li span {
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.workspace-check-list li[data-passed="true"] span {
+  color: #63BD91;
+}
+
+.workspace-check-list li[data-passed="false"] span {
+  color: #E0A45D;
+}
+
+.panel-action {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid var(--workspace-border);
+  border-radius: 5px;
+  background: #242830;
+  color: #E1E1E6;
+  font-size: 11px;
+  transition: 0.2s;
+}
+
+.panel-action:hover:not(:disabled) {
+  border-color: var(--workspace-accent);
+  cursor: pointer;
+}
+
+.panel-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ai-response {
+  color: #BDBDC4;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.workspace-shortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.workspace-shortcuts h3 {
+  margin: 0;
+  color: var(--workspace-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.workspace-shortcuts button {
+  padding: 8px 0;
+  text-align: left;
+  color: #BDBDC4;
+  font-size: 11px;
+}
+
+.workspace-shortcuts button:hover:not(:disabled) {
+  color: var(--workspace-accent);
+}
+
+.workspace-shortcuts button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.workspace-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--workspace-border);
+  background: #111114;
+}
+
+.workspace-progress > span {
+  color: var(--workspace-muted);
+  font-size: 11px;
+}
+
+.progress-track {
+  width: min(300px, 35vw);
+  height: 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #35353B;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--workspace-accent);
+  transition: width 0.3s;
+}
+
+/* Tool pages */
+
+.workspace-tool {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 24px;
+}
+
+.editor-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.editor-completion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.editor-completion.completed {
+    color: #70c99b;
+    background: rgba(74, 190, 130, 0.12);
+    border: 1px solid rgba(74, 190, 130, 0.2);
+}
+
+.editor-completion.incomplete {
+    color: #9299a6;
+    background: rgba(140, 150, 165, 0.08);
+    border: 1px solid rgba(140, 150, 165, 0.15);
+}
+
+.completion-check {
+    font-size: 0.9rem;
+}
+
+.completion-circle {
+    font-size: 1rem;
+}
+
+@media (max-width: 480px) {
+    .editor-topbar {
+        gap: 6px;
+    }
+
+    .editor-completion {
+        padding: 4px 7px;
+        font-size: 0.65rem;
+        gap: 4px;
+    }
+}
+@media (max-width: 1100px) {
+  .workspace-layout {
+    grid-template-columns:
+      minmax(190px, 28fr)
+      minmax(0, 72fr);
+  }
+
+  .workspace-sidebar {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: stretch;
+    border-left: 0;
+    border-top: 1px solid var(--workspace-border);
+  }
+
+  .workspace-panel {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .workspace-shortcuts {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .workspace-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+  }
+
+  /* Instructions */
+  .workspace-instructions {
+    padding: 22px 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--workspace-border);
+  }
+
+  .instruction-top {
+    gap: 13px;
+  }
+
+  .instruction-top h1 {
+    font-size: 25px;
+  }
+
+  .exercise-description {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .instruction-navigation {
+    padding-top: 22px;
+  }
+
+  /* Editor */
+  .workspace-editor {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .editor-topbar {
+    min-height: 42px;
+    padding: 0 10px;
+  }
+
+  .workspace-editor-frame {
+    flex: none;
+    width: 100%;
+    height: 52vh;
+    min-height: 320px;
+    max-height: 500px;
+  }
+
+  .workspace-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .toolbar-left,
+  .toolbar-right {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+
+  .workspace-toolbar button {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 6px;
+    font-size: 11px;
+  }
+
+  /* Sidebar */
+  .workspace-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    padding: 16px 12px;
+    border-left: 0;
+    border-top: 1px solid var(--workspace-border);
+  }
+
+  .workspace-panel {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .workspace-panel-content {
+    min-height: 0;
+  }
+
+  .workspace-sidebar > .panel-action {
+    flex: none;
+    width: 100%;
+    margin-top: 0;
+    padding: 12px;
+  }
+
+  /* Progress */
+  .workspace-progress {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 16px 18px;
+  }
+
+  .progress-track {
+    width: 100%;
+  }
+
+  /* Tool pages */
+  .workspace-tool {
+    padding: 14px;
+  }
+}

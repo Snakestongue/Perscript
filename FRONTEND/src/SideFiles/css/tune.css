@@ -1,0 +1,442 @@
+
+/* ========================================
+   PID TUNING LAB
+======================================== */
+
+.pid-lab {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  color: #f1f5f9;
+}
+
+.pid-lab.embedded {
+  max-width: none;
+  padding: 0;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.pid-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.pid-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+.pid-description {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   MAIN LAYOUT
+======================================== */
+
+.pid-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(14rem, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.pid-panel {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  background: transparent;
+}
+
+.pid-panel-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pid-panel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.pid-panel-subtitle {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* ========================================
+   SIMULATION
+======================================== */
+
+.pid-simulation {
+  min-width: 0;
+}
+
+.pid-mechanism {
+  width: 100%;
+  min-width: 0;
+}
+
+.pid-response-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ========================================
+   PLAYBACK CONTROLS
+======================================== */
+
+.pid-playback-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: 12px;
+}
+
+.pid-play-button {
+  flex-shrink: 0;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  color: #7AADFF;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pid-play-button:hover {
+  color: #a6caff;
+}
+
+.pid-playback-slider {
+  flex: 1;
+  min-width: 0;
+}
+
+.pid-playback-time {
+  width: 48px;
+  flex-shrink: 0;
+  color: #94a3b8;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   RANGE INPUTS
+======================================== */
+
+.pid-lab input[type="range"] {
+  height: 4px;
+  accent-color: #7AADFF;
+  cursor: pointer;
+}
+
+.pid-lab input[type="range"]:focus-visible {
+  outline: 2px solid #7AADFF;
+  outline-offset: 4px;
+}
+
+/* ========================================
+   GAINS PANEL
+======================================== */
+
+.pid-gains {
+  position: sticky;
+  top: 12px;
+  align-self: start;
+}
+
+.pid-gains-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.pid-reset-button {
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  color: #7AADFF;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pid-reset-button:hover {
+  color: #a6caff;
+}
+
+/* Gain sliders */
+
+.pid-gain-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.pid-gain-control {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr) 3.4rem;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  font-size: 12px;
+}
+
+.pid-gain-label {
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.pid-gain-slider {
+  width: 100%;
+  min-width: 0;
+}
+
+.pid-gain-value {
+  color: #cbd5e1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   RESULTS
+======================================== */
+
+.pid-results {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 8px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px solid #27272a;
+  list-style: none;
+  font-size: 12px;
+}
+
+.pid-result {
+  line-height: 1.5;
+}
+
+.pid-result.success {
+  color: #4ade80;
+}
+
+.pid-result.failure {
+  color: #f87171;
+}
+
+.pid-result-status {
+  display: inline-block;
+  margin-right: 3px;
+}
+
+.pid-result-goal {
+  margin-left: 3px;
+  color: #64748b;
+}
+
+.pid-completion-message {
+  margin: 6px 0 0;
+  color: #4ade80;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pid-hint {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   CHALLENGE SELECTOR
+======================================== */
+
+.pid-challenge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.pid-challenge-button {
+  padding: 6px 10px;
+  border: 1px solid #3f3f46;
+  border-radius: 6px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.pid-challenge-button:hover {
+  border-color: #7AADFF;
+  background: rgba(122, 173, 255, 0.1);
+}
+
+.pid-challenge-button.active {
+  border-color: #7AADFF;
+  background: rgba(122, 173, 255, 0.2);
+  color: #dbeafe;
+}
+
+/* ========================================
+   EQUIVALENT CODE
+======================================== */
+
+.pid-code-panel {
+  margin-top: 12px;
+}
+
+.pid-code-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pid-code-title {
+  margin: 0;
+  margin-right: auto;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.pid-code-select {
+  padding: 4px 8px;
+  border: 1px solid #3f3f46;
+  border-radius: 4px;
+  background: #09090b;
+  color: #e2e8f0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pid-copy-button {
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  color: #7AADFF;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pid-copy-button:hover {
+  color: #a6caff;
+}
+
+/* Code block */
+
+.pid-code-block {
+  overflow-x: auto;
+  margin: 0;
+  padding: 12px;
+  border-radius: 5px;
+  background: #09090b;
+  color: #e2e8f0;
+  font-size: 12px;
+  line-height: 1.65;
+  tab-size: 4;
+}
+
+.pid-code-block code {
+  font-family: "Consolas", "Monaco", monospace;
+}
+
+.pid-code-note {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   FOCUS STATES
+======================================== */
+
+.pid-lab button:focus-visible,
+.pid-lab select:focus-visible {
+  outline: 2px solid #7AADFF;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 767px) {
+  .pid-lab {
+    padding: 24px 12px;
+  }
+
+  .pid-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pid-gains {
+    position: static;
+  }
+
+  .pid-code-heading {
+    gap: 8px;
+  }
+
+  .pid-code-title {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .pid-lab {
+    padding: 20px 10px;
+  }
+
+  .pid-title {
+    font-size: 21px;
+  }
+
+  .pid-panel {
+    padding: 10px;
+  }
+
+  .pid-panel-subtitle {
+    font-size: 11px;
+  }
+
+  .pid-challenge-list {
+    gap: 5px;
+  }
+
+  .pid-challenge-button {
+    padding: 5px 8px;
+  }
+
+  .pid-code-select {
+    max-width: 100%;
+  }
+}

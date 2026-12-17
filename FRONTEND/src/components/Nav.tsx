@@ -5,14 +5,14 @@ import { NavLink, useLocation } from "react-router-dom";
 const links = [
   { to: "/program", label: "Practice" },
   { to: "/debug", label: "Debug" },
-  { to: "/tut", label: "Reference" },
-  { to: "/daily", label: "Daily Challenge" }
+  { to: "/reference", label: "Reference" },
+  { to: "/daily-challenge", label: "Daily Challenge" }
 ];
 
 function Nav() {
   const location = useLocation();
   const activeIndex = links.findIndex((item) =>
-    item.to === "/tut" ? location.pathname.startsWith("/tut") : item.to === location.pathname
+    item.to === "/reference" ? location.pathname.startsWith("/reference") : item.to === location.pathname
   );
 
   return (
@@ -40,7 +40,7 @@ function Nav() {
           key={item.to}
           to={item.to}
           className={({ isActive }) =>
-            (item.to === "/tut" ? location.pathname.startsWith("/tut") : isActive)
+            (item.to === "/reference" ? location.pathname.startsWith("/reference") : isActive)
               ? "mobile-nav-link active"
               : "mobile-nav-link"
           }
@@ -49,23 +49,7 @@ function Nav() {
 
         </NavLink>
       ))}
-      <Show when="signed-out">
-        <SignInButton forceRedirectUrl="https://snakestongue.github.io/Perscript/">
-          <button className="mobile-nav-link">
-            <span className="mobile-nav-label">Log In</span>
-          </button>
-        </SignInButton>
-
-        <SignUpButton forceRedirectUrl="https://snakestongue.github.io/Perscript/">
-          <button className="mobile-nav-link">
-            <span className="mobile-nav-label">Sign Up</span>
-          </button>
-        </SignUpButton>
-      </Show>
-
-      <Show when="signed-in">
-        <UserButton />
-      </Show>
+      
     </nav>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { initVimMode } from "monaco-vim";
+// import { initVimMode } from "monaco-vim";
 import Editor from "@monaco-editor/react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import problems from "../JSON/dc.json";
@@ -332,7 +332,7 @@ function Daily() {
           </div>
 
           <div className="editor-actions" aria-label="Editor actions">
-            <button
+            {/* <button
               className="action-buttons quiet-action"
               type="button"
               onClick={toggleVim}
@@ -340,7 +340,7 @@ function Daily() {
               aria-pressed={vimOn}
             >
               Vim {vimOn ? "on" : "off"}
-            </button>
+            </button> */}
             <button
               id="show-answer"
               className="action-buttons quiet-action"

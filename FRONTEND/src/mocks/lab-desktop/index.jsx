@@ -148,7 +148,7 @@ function Guide({ lessons, lessonId, setLessonId, unlocked, steps, state, current
         <button type="button" onClick={toggleFreePlay} className="action-buttons sidebar-b">{freePlay ? "Back to the lesson" : "Free play"}</button>
         <button type="button" onClick={onResetLesson} className="action-buttons sidebar-b">Reset lesson</button>
         <button type="button" onClick={onResetLab} className="action-buttons sidebar-b">Reset lab</button>
-        <Link to="/program/desktop" className="action-buttons sidebar-b">Exit Robot Lab</Link>
+        <Link to="/problems" className="action-buttons sidebar-b">Exit Robot Lab</Link>
         <button type="button" onClick={onFullscreen} className="action-buttons sidebar-b">Full screen</button>
       </div>
     </aside>

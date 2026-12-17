@@ -2,16 +2,20 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { lazy, Suspense, useState } from "react";
 import { MotionConfig } from "motion/react";
 
-import App from "./App.tsx";
+import App from "./App.jsx";
 import GA from "./GA.jsx";
 import TeamModal from "./Team.jsx";
-import Header from "./components/Header.tsx";
+import Header from "./components/Header.jsx";
 import Nav from "./components/Nav.jsx";
 const Bug = lazy(() => import("./SideFiles/Bug.jsx"));
+const CL = lazy(() => import("./SideFiles/Changelog.jsx"));
 const PP = lazy(() => import("./SideFiles/PP.tsx"));
 const Sug = lazy(() => import("./SideFiles/Sug.jsx"));
 const Tut = lazy(() => import("./SideFiles/Tut.tsx"));
 const Program = lazy(() => import("./SideFiles/Program.jsx"));
+const Problems = lazy(() => import("./SideFiles/Problems.jsx"));
+const Random = lazy(() => import("./SideFiles/Random.jsx"));
+
 const Daily = lazy(() => import("./SideFiles/Daily.jsx"));
 const Tune = lazy(() => import("./SideFiles/Tune.jsx"));
 const LabDesktop = lazy(() => import("./mocks/lab-desktop/index.jsx"));
@@ -56,22 +60,23 @@ function RoutesPage() {
               <Route path="/debug/" element={<Bug />} />
               <Route path="/debug/:language/:difficulty/" element={<Bug />} />
               <Route path="/debug/:language/:difficulty/:problemId/" element={<Bug />} />
-              <Route path="/PP/" element={<PP />} />
-              <Route path="/Sug/" element={<Sug />} />
+              <Route path="/privacy-policy/" element={<PP />} />
+              <Route path="/suggestion/" element={<Sug />} />
+              <Route path="*" element={<Random />} />
+              <Route path="/reference/" element={<Tut />} />
+              <Route path="/reference/oop/" element={<Tut section="oop" />} />
+              <Route path="/reference/motors/" element={<Tut section="motors" />} />
+              <Route path="/reference/robot-structure/" element={<Tut section="structure" />} />
 
-              <Route path="/tut/" element={<Tut />} />
-              <Route path="/tut/oop/" element={<Tut section="oop" />} />
-              <Route path="/tut/motors/" element={<Tut section="motors" />} />
-              <Route path="/tut/robot-structure/" element={<Tut section="structure" />} />
-
+              <Route path="/problems" element={<Problems />} />
               <Route path="/program/:lang/:problemLink/" element={<Program />} />
               <Route path="/program/" element={<Program />} />
-              <Route path="/program/pid-tuning/" element={<Program />} />
+              <Route path="/program/pid-lab/" element={<Program />} />
               <Route path="/program/elastic/" element={<Program />} />
               <Route path="/program/desktop/" element={<Program />} />
               <Route path="/lab/" element={<div style={{ position: "fixed", inset: 0, zIndex: 200, background: "#09090b" }}><LabDesktop /></div>} />
-              <Route path="/daily/" element={<Daily />} />
-              <Route path="/tune/" element={<Tune />} />
+              <Route path="/daily-challenge/" element={<Daily />} />
+              <Route path="/change-log/" element={<CL />} />
             </Routes>
           </Suspense>
         </div>

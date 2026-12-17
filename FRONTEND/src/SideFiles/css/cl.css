@@ -1,0 +1,514 @@
+
+/* ================================
+   CHANGELOG PAGE
+================================ */
+
+.changelog-page {
+  min-height: 100vh;
+  width: 100%;
+  background: var(--background, #111318);
+  color: #e5e7eb;
+  padding: 80px 24px 100px;
+}
+
+.changelog-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.changelog-header {
+  margin-bottom: 48px;
+}
+
+.changelog-eyebrow {
+  display: inline-block;
+  color: #7aadff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 18px;
+}
+
+.changelog-header h1 {
+  font-size: clamp(36px, 6vw, 54px);
+  font-weight: 750;
+  letter-spacing: -2px;
+  margin: 0 0 14px;
+  color: #f5f7fa;
+}
+
+.changelog-header p {
+  color: #9299a5;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0;
+}
+
+/* ================================
+   CURRENT VERSION
+================================ */
+
+.changelog-current {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 26px;
+  background: #191d25;
+  border: 1px solid #2a303b;
+  border-radius: 12px;
+  margin-bottom: 58px;
+}
+
+.changelog-current-label {
+  color: #858e9c;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+}
+
+.changelog-current h3 {
+  margin: 7px 0 0;
+  font-size: 23px;
+  color: #7aadff;
+  font-weight: 700;
+}
+
+.changelog-status {
+  font-size: 12px;
+  color: #7aadff;
+  background: rgba(122, 173, 255, 0.1);
+  border: 1px solid rgba(122, 173, 255, 0.2);
+  padding: 7px 12px;
+  border-radius: 20px;
+}
+
+/* ================================
+   RELEASE HISTORY
+================================ */
+
+.changelog-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.changelog-section-heading h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f0f2f5;
+  margin: 0;
+}
+
+.changelog-section-heading span {
+  color: #7f8998;
+  font-size: 13px;
+}
+
+.changelog-release {
+  border: 1px solid #292f39;
+  border-radius: 12px;
+  background: #171b22;
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.changelog-release:hover {
+  border-color: #414b5c;
+}
+
+/* ================================
+   RELEASE HEADER
+================================ */
+
+.changelog-release-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  cursor: pointer;
+  gap: 20px;
+}
+
+.changelog-release-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.changelog-release-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-bottom: 12px;
+}
+
+.changelog-version {
+  color: #7aadff;
+  font-size: 12px;
+  font-weight: 750;
+  font-family: monospace;
+}
+
+.changelog-date {
+  color: #818a98;
+  font-size: 12px;
+}
+
+.changelog-type {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: #252c37;
+  color: #b9c1ce;
+}
+
+.changelog-type.major {
+  color: #7aadff;
+  background: rgba(122, 173, 255, 0.12);
+}
+
+.changelog-type.minor {
+  color: #a9b8d0;
+}
+
+.changelog-type.patch {
+  color: #a4b5a9;
+}
+
+.changelog-release-info h3 {
+  color: #f0f2f5;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 7px;
+}
+
+.changelog-release-info p {
+  color: #929aa7;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ================================
+   EXPAND BUTTON
+================================ */
+
+.changelog-expand {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #343b48;
+  background: #20252e;
+  color: #aeb8c7;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.changelog-expand:hover {
+  background: rgba(122, 173, 255, 0.12);
+  border-color: #7aadff;
+  color: #7aadff;
+}
+
+/* ================================
+   RELEASE CONTENT
+================================ */
+
+.changelog-release-content {
+  padding: 5px 24px 24px;
+  border-top: 1px solid #292f39;
+  animation: changelogReveal 0.25s ease;
+}
+
+@keyframes changelogReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.changelog-category {
+  display: grid;
+  grid-template-columns: 95px 1fr;
+  gap: 16px;
+  padding-top: 22px;
+}
+
+.changelog-category-tag {
+  width: fit-content;
+  height: fit-content;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: #252c37;
+  color: #b9c5d8;
+}
+
+.changelog-category-tag.new {
+  color: #7aadff;
+  background: rgba(122, 173, 255, 0.12);
+}
+
+/* RELEASE CONTENT */
+
+.changelog-release-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px 26px 26px;
+  border-top: 1px solid #252d38;
+}
+
+/* CATEGORY SECTIONS */
+
+.changelog-category {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.changelog-category-heading {
+  display: flex;
+  align-items: center;
+}
+
+.changelog-category-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 5px 10px;
+
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.4px;
+
+  border: 1px solid;
+  border-radius: 5px;
+}
+
+/* CATEGORY COLORS */
+
+.changelog-category-tag.new {
+  color: #7AADFF;
+  background: rgba(122, 173, 255, 0.09);
+  border-color: rgba(122, 173, 255, 0.25);
+}
+
+.changelog-category-tag.improved {
+  color: #a5b4c8;
+  background: rgba(165, 180, 200, 0.08);
+  border-color: rgba(165, 180, 200, 0.2);
+}
+
+.changelog-category-tag.fixed {
+  color: #79cba0;
+  background: rgba(121, 203, 160, 0.08);
+  border-color: rgba(121, 203, 160, 0.22);
+}
+
+.changelog-category-tag.bugs {
+  color: #e5b96c;
+  background: rgba(229, 185, 108, 0.08);
+  border-color: rgba(229, 185, 108, 0.22);
+}
+
+.changelog-category-tag.removed {
+  color: #e58b8b;
+  background: rgba(229, 139, 139, 0.08);
+  border-color: rgba(229, 139, 139, 0.22);
+}
+
+.changelog-category-tag.security {
+  color: #b8a1ff;
+  background: rgba(184, 161, 255, 0.08);
+  border-color: rgba(184, 161, 255, 0.22);
+}
+
+/* UPDATE LIST */
+
+.changelog-category ul {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  margin: 0;
+  padding-left: 20px;
+
+  color: #a0aab8;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.changelog-category li {
+  padding-left: 3px;
+}
+
+.changelog-category li::marker {
+  color: #64748b;
+}
+
+/* RELEASE HEADER BUTTON */
+
+.changelog-release-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 22px 26px;
+
+  color: inherit;
+  font: inherit;
+  text-align: left;
+
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.changelog-release-header:hover {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.changelog-release-header:focus-visible {
+  outline: 2px solid #7AADFF;
+  outline-offset: -3px;
+}
+
+.changelog-expand {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  color: #a0aab8;
+  background: #1a2431;
+  border: 1px solid #303946;
+  border-radius: 5px;
+
+  font-size: 19px;
+}
+
+.changelog-category-tag.improved {
+  color: #a8c4e8;
+  background: rgba(122, 173, 255, 0.08);
+}
+
+.changelog-category-tag.fixed {
+  color: #a8bba9;
+  background: rgba(125, 180, 135, 0.1);
+}
+
+.changelog-category-tag.removed {
+  color: #d49a9a;
+  background: rgba(212, 100, 100, 0.1);
+}
+
+.changelog-category-tag.security {
+  color: #d9c28c;
+  background: rgba(217, 194, 140, 0.1);
+}
+
+.changelog-category ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.changelog-category li {
+  color: #aab1bd;
+  font-size: 13px;
+  line-height: 1.8;
+  padding-left: 3px;
+  margin-bottom: 7px;
+}
+
+.changelog-category li::marker {
+  color: #7aadff;
+}
+
+.changelog-release-footer {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #292f39;
+  color: #7f8998;
+  font-size: 12px;
+}
+
+/* ================================
+   FOOTER
+================================ */
+
+.changelog-footer {
+  margin-top: 55px;
+  padding-top: 25px;
+  border-top: 1px solid #292f39;
+  text-align: center;
+}
+
+.changelog-footer p {
+  color: #747e8d;
+  font-size: 13px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 600px) {
+  .changelog-page {
+    padding: 55px 16px 70px;
+  }
+
+  .changelog-header {
+    margin-bottom: 35px;
+  }
+
+  .changelog-current {
+    padding: 18px;
+    margin-bottom: 42px;
+  }
+
+  .changelog-release-header {
+    padding: 19px;
+  }
+
+  .changelog-release-content {
+    padding: 5px 19px 20px;
+  }
+
+  .changelog-category {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-top: 20px;
+  }
+
+  .changelog-release-info h3 {
+    font-size: 16px;
+  }
+
+  .changelog-release-info p {
+    font-size: 12px;
+  }
+}

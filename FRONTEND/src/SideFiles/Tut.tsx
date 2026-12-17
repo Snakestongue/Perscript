@@ -22,14 +22,14 @@ const referenceSections = {
 } as const;
 
 const categoryLinks = [
-  ["foundations", "/tut", "Java basics", "Syntax and control flow"],
-  ["oop", "/tut?section=oop", "OOP", "Classes and objects"],
-  ["frc", "/tut?section=frc", "FRC concepts", "How robot code works"],
-  ["motors", "/tut?section=motors", "Motor controllers", "SPARK MAX and TalonFX"],
-  ["sensors", "/tut?section=sensors", "Sensors", "Inputs and pneumatics"],
-  ["control", "/tut?section=control", "Control systems", "PID and feedforward"],
-  ["structure", "/tut?section=structure", "Robot structure", "Commands and organization"],
-  ["autonomous", "/tut?section=autonomous", "Autonomous", "PathPlanner and vision"]
+  ["foundations", "/reference", "Java basics", "Syntax and control flow"],
+  ["oop", "/reference?section=oop", "OOP", "Classes and objects"],
+  ["frc", "/reference?section=frc", "FRC concepts", "How robot code works"],
+  ["motors", "/reference?section=motors", "Motor controllers", "SPARK MAX and TalonFX"],
+  ["sensors", "/reference?section=sensors", "Sensors", "Inputs and pneumatics"],
+  ["control", "/reference?section=control", "Control systems", "PID and feedforward"],
+  ["structure", "/reference?section=structure", "Robot structure", "Commands and organization"],
+  ["autonomous", "/reference?section=autonomous", "Autonomous", "PathPlanner and vision"]
 ] as const;
 
 const topics: ReferenceTopic[] = [

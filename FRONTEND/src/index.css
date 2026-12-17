@@ -436,7 +436,7 @@ pre,
 .site-nav-link,
 .header-github,
 .mobile-nav-link {
-  min-height: 2.75rem;
+  min-height: 2.8rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2238,7 +2238,14 @@ pre code {
   background: var(--accent);
   color: var(--canvas-deep);
 }
+.tune-action{
+  min-height: 35px !important;
 
+}
+.tune-action:hover{
+  cursor: pointer;
+
+}
 .feedback-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2855,11 +2862,12 @@ pre code {
     grid-template-columns: 1fr 1fr 1fr 2fr;
     align-items: center;
     gap: 0.2rem;
-    padding: 0.4rem 0.5rem;
+    padding: 0.5rem;
     border-block-end: 1px solid var(--line);
     background: oklch(0.12 0.003 260 / 0.96);
     backdrop-filter: blur(16px);
     isolation: isolate;
+    inset-block-start: calc(var(--header-height) - 5px);
   }
 
   .mobile-nav-link {

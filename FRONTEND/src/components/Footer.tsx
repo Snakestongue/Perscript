@@ -5,7 +5,8 @@ function Footer() {
       <div className="footer-inner">
         <p className="text-[#fff]">Perscript</p>
         <nav aria-label="Footer navigation">
-          <Link to="/PP">Privacy</Link>
+          <Link to="/privacy-policy">Privacy</Link>
+          <Link to="/change-log">Change Log</Link>
           <a
             href="https://github.com/Snakestongue/Perscript"
             target="_blank"
