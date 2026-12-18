@@ -174,9 +174,15 @@ function Daily() {
   }, [currentLang, selectedProblem]);
 
   useEffect(() => {
-    document.title = "Perscript · Daily Challenge";
+    document.title = "Perscript | Daily Challenge";
   }, [selectProblem]);
-
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth",
+    });
+  }, []);
   useEffect(() => {
     if (isJavaOnly && currentLang !== "java") {
       changeLang("java");

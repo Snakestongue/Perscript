@@ -102,7 +102,7 @@ function App() {
   const active = subsystems[selected];
 
   useEffect(() => {
-    document.title = "Perscript | FRC Programming";
+    document.title = "Perscript | Learn FRC Programming";
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
@@ -222,11 +222,16 @@ function App() {
 
     return () => ctx.revert();
   }, []);
-
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth",
+    });
+  }, []);
   return (
     <div ref={root} className="perscript-home">
       <main>
-        {/* HERO */}
         <section className="engineering-hero">
           <div className="hero-grid" aria-hidden="true" />
 
@@ -451,7 +456,7 @@ function App() {
                 <div className="subsystem-features">
                   {active.details.map((detail) => (
                     <span key={detail}>
-                       {detail}
+                      {detail}
                     </span>
                   ))}
                 </div>
@@ -470,7 +475,7 @@ function App() {
         </section>
         <section className="code-section">
           <div className="section-inner code-layout">
-            
+
             <div className="code-demo reveal">
               <div className="code-window-header">
                 <div className="window-dots">

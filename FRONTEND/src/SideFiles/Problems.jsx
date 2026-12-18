@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import problems from "../JSON/problems.json";
 import "./css/problems.css";
 import { useAuth } from "@clerk/react";
+import Footer from "../components/Footer.js";
 const categories = [
     { name: "Introduction to Object Oriented Programming", start: 0, end: 5 },
     { name: "FRC Version of Object Oriented Programming", start: 5, end: 9 },
@@ -107,6 +108,10 @@ export default function Problems() {
             cancelled = true;
         };
     }, [isLoaded, isSignedIn, getToken]);
+
+    useEffect(() => {
+        document.title = "Perscript | Programming Problems";
+    });
     return (
         <main className="problems-page">
             <header className="problems-header">
@@ -117,7 +122,7 @@ export default function Problems() {
                         Choose a problem and start coding.
                     </p>
                     <p className="problems-subtitle !mt-2">
-                      <i>Login to save your progress.</i> 
+                        <i>Login to save your progress.</i>
                     </p>
                 </div>
 
@@ -196,18 +201,18 @@ export default function Problems() {
                                     {completionsLoaded && (
                                         <span
                                             className={`completion-status ${completedProblems.includes(problem.link)
-                                                    ? "is-completed"
-                                                    : "is-incomplete"
+                                                ? "is-completed"
+                                                : "is-incomplete"
                                                 }`}
                                         >{completedProblems.includes(problem.link) ? (
-                                                <>
-                                                    <span>✓</span> Completed
-                                                </>
-                                            ):(
-                                                <>
-                                                    <span>○</span> Not completed
-                                                </>
-                                            )}
+                                            <>
+                                                <span>✓</span> Completed
+                                            </>
+                                        ) : (
+                                            <>
+                                                <span>○</span> Not completed
+                                            </>
+                                        )}
                                         </span>
                                     )}
 

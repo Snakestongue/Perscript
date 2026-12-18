@@ -6,13 +6,18 @@ function PP() {
   useEffect(() => {
     document.title = "Perscript | Privacy Policy";
   }, []);
-
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth",
+    });
+  }, []);
   return (
     <div className="site-page">
       <main id="main-content" className="legal-page">
         <header className="page-intro">
-          <p className="eyebrow">Privacy</p>
-          <h1>A short policy.</h1>
+          <h1>A short and simple policy.</h1>
           <p>
             We collect a limited amount of information to operate the practice
             site, manage user accounts, understand how it is being used, and

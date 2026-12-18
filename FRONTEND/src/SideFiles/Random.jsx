@@ -1,7 +1,19 @@
 
 import { Link } from "react-router-dom";
 import "./css/random.css";
+import { useEffect } from "react";
+import Footer from "../components/Footer.js";
 function Random() {
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth",
+    });
+  }, []);
+  useEffect(() => {
+    document.title = "Perscript | Not Found";
+  });
   return (
     <main className="not-found">
       <div className="not-found-content">
@@ -17,7 +29,9 @@ function Random() {
           Back to home <span>→</span>
         </Link>
       </div>
+      <Footer />
     </main>
+    
   );
 }
 export default Random;

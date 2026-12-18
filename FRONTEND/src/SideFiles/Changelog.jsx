@@ -1,6 +1,9 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./css/cl.css";
+import FeedbackPopover from "../components/FeedbackPopover.js";
+import Footer from "../components/Footer.js";
+import { Link } from "react-router-dom";
 
 const changelog = [
   {
@@ -30,6 +33,15 @@ const changelog = [
           "Bugs: None! If you find one, leave a suggestion (on home page)!",
         ],
       },
+      {
+        category: "Known Issues",
+        items: [
+          "VIM is no longer supported. I'm working on fixing this!",
+          "Telemetry (Smartdashboard) is outdated although it's spread throughout this site!",
+          "TalonFX: Most problems still use set() instead of setThrottle().",
+          "No footer on Changelog.jsx and Problems.jsx"
+        ],
+      },
     ],
   },
 ];
@@ -40,6 +52,7 @@ const categoryStyles = {
   Bugs: "bugs",
   Removed: "removed",
   Security: "security",
+  "Known Issues": "known-issues",
 };
 
 export default function Changelog() {
@@ -53,7 +66,16 @@ export default function Changelog() {
       [version]: !prev[version],
     }));
   };
-
+  useEffect(() => {
+    document.title = "Perscript | Change Log";
+  });
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth",
+    });
+  }, []);
   return (
     <main className="changelog-page">
       <div className="changelog-container">
@@ -129,9 +151,8 @@ export default function Changelog() {
                       >
                         <div className="changelog-category-heading">
                           <span
-                            className={`changelog-category-tag ${
-                              categoryStyles[group.category] || ""
-                            }`}
+                            className={`changelog-category-tag ${categoryStyles[group.category] || ""
+                              }`}
                           >
                             {group.category}
                           </span>
@@ -149,13 +170,21 @@ export default function Changelog() {
               </article>
             );
           })}
+          <FeedbackPopover />
         </section>
 
         <footer className="changelog-footer">
-          <p>More improvements are on the way.</p>
+          <p>If you would like to contribute please visit the <a className="special-github"
+            href="https://github.com/Snakestongue/Perscript"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Github</a> and feel free to make a pull request!  
+          </p>
+          <p>If you find another issue/bug please leave a suggestion.</p>
         </footer>
 
       </div>
+
     </main>
   );
 }

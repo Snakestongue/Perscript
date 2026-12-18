@@ -338,8 +338,6 @@ export default function Tune({ embedded = false }) {
       </header>
 
       <div className="pid-layout">
-        {/* Simulation panel */}
-
         <section className="pid-panel pid-simulation">
           <div className="pid-panel-heading">
             <h2 className="pid-panel-title">
@@ -395,9 +393,6 @@ export default function Tune({ embedded = false }) {
             playT={playT}
           />
         </section>
-
-        {/* Gains panel */}
-
         <section className="pid-panel pid-gains">
           <div className="pid-gains-heading">
             <h2 className="pid-panel-title">Gains</h2>
@@ -474,9 +469,6 @@ export default function Tune({ embedded = false }) {
           </p>
         </section>
       </div>
-
-      {/* Challenge selector */}
-
       <div className="pid-challenge-list">
         {CHALLENGES.map((c) => {
           const active = c.id === challengeId && !custom;
@@ -494,9 +486,6 @@ export default function Tune({ embedded = false }) {
           );
         })}
       </div>
-
-      {/* Equivalent code */}
-
       <section className="pid-panel pid-code-panel">
         <div className="pid-code-heading">
           <h2 className="pid-code-title">

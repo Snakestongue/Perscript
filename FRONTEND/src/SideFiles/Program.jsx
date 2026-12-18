@@ -621,7 +621,6 @@ function Program() {
           </section>
         ) : (
           <>
-            {/* LEFT: Instructions */}
             <aside className="workspace-instructions">
               <div className="instruction-top">
                 <Link to="/problems" className="back-to-problems">
@@ -685,8 +684,6 @@ function Program() {
                 </div>
               </div>
             </aside>
-
-            {/* CENTER: Editor */}
             <section className="workspace-editor" id="browser-editor">
               <div className="editor-topbar">
                 <div className="editor-file">
@@ -778,8 +775,6 @@ function Program() {
                   }}
                 />
               </div>
-
-              {/* Editor toolbar */}
               <div className="workspace-toolbar">
                 <div className="toolbar-left">
                   <button
@@ -828,8 +823,6 @@ function Program() {
                 </div>
               </div>
             </section>
-
-            {/* RIGHT: Workspace tools */}
             <aside className="workspace-sidebar">
               <section className="workspace-panel checks-panel">
                 <div className="workspace-panel-heading">

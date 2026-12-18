@@ -1,8 +1,3 @@
-
-/* =========================================
-   PERSCRIPT — ENGINEERING HOMEPAGE V2
-========================================= */
-
 .perscript-home {
   --home-bg: #090e15;
   --home-panel: #101923;
@@ -47,10 +42,6 @@
   color: white;
 }
 
-/* =========================================
-   GLOBAL
-========================================= */
-
 .hero-inner,
 .section-inner {
   width: 100%;
@@ -91,23 +82,21 @@
 .final-content h2 span {
   color: var(--home-accent);
 }
-.rs{
+
+.rs {
   font-size: 25px;
   font-weight: 800;
 }
-.section-heading > p,
-.code-copy > p,
-.lab-inner > div:first-child > p {
+
+.section-heading>p,
+.code-copy>p,
+.lab-inner>div:first-child>p {
   max-width: 600px;
   margin-top: 16px;
   color: var(--home-muted);
   font-size: 14px;
   line-height: 1.85;
 }
-
-/* =========================================
-   HERO
-========================================= */
 
 .engineering-hero {
   position: relative;
@@ -117,11 +106,9 @@
   overflow: hidden;
   border-bottom: 1px solid var(--home-border);
   background:
-    radial-gradient(
-      ellipse at 78% 38%,
+    radial-gradient(ellipse at 78% 38%,
       rgba(53, 105, 166, 0.12),
-      transparent 47%
-    ),
+      transparent 47%),
     #090e15;
 }
 
@@ -280,7 +267,7 @@
   margin-top: 32px;
 }
 
-.hero-languages > span {
+.hero-languages>span {
   color: #71839a;
   font-family: monospace;
   font-size: 9px;
@@ -317,7 +304,7 @@
   margin-top: 35px;
 }
 
-.hero-mini-stats > div {
+.hero-mini-stats>div {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -341,10 +328,6 @@
   height: 28px;
   background: var(--home-border);
 }
-
-/* =========================================
-   HERO DASHBOARD
-========================================= */
 
 .hero-dashboard {
   position: relative;
@@ -384,7 +367,7 @@
   font-weight: 800;
 }
 
-.dashboard-brand > div {
+.dashboard-brand>div {
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -444,8 +427,6 @@
   background: rgba(131, 203, 161, 0.06);
   color: var(--home-green);
 }
-
-/* Robot system visualization */
 
 .robot-diagram {
   position: relative;
@@ -514,11 +495,15 @@
 }
 
 @keyframes orbit {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes core-float {
-  50% { transform: translateY(-5px); }
+  50% {
+    transform: translateY(-5px);
+  }
 }
 
 .orbit-point {
@@ -561,7 +546,7 @@
   font-size: 8px;
 }
 
-.diagram-label > span {
+.diagram-label>span {
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -599,8 +584,6 @@
   line-height: 1.8;
 }
 
-/* Dashboard metrics */
-
 .dashboard-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -616,7 +599,7 @@
   background: #111b27;
 }
 
-.metric-card > span {
+.metric-card>span {
   display: block;
   color: #75879d;
   font-family: monospace;
@@ -688,8 +671,6 @@
   font-size: 8px;
 }
 
-/* Floating cards */
-
 .floating-card {
   position: absolute;
   z-index: 3;
@@ -724,7 +705,7 @@
   font-size: 15px;
 }
 
-.floating-card > div {
+.floating-card>div {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -746,8 +727,6 @@
   font-size: 13px;
 }
 
-/* Hero bottom */
-
 .hero-bottomline {
   display: flex;
   max-width: 1420px;
@@ -761,10 +740,6 @@
   font-size: 9px;
   letter-spacing: 1px;
 }
-
-/* =========================================
-   SUBSYSTEM EXPLORER
-========================================= */
 
 .subsystem-section {
   padding: 78px 5.5%;
@@ -812,7 +787,7 @@
   color: white;
 }
 
-.subsystem-tab > span:first-child {
+.subsystem-tab>span:first-child {
   color: #64788f;
   font-family: monospace;
   font-size: 10px;
@@ -846,6 +821,7 @@
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -872,7 +848,7 @@
   letter-spacing: -1px;
 }
 
-.subsystem-detail > p {
+.subsystem-detail>p {
   max-width: 590px;
   margin-top: 9px;
   color: var(--home-muted);
@@ -920,7 +896,7 @@
   background: #090f16;
 }
 
-.subsystem-code > span:first-child {
+.subsystem-code>span:first-child {
   color: var(--home-accent);
   font-family: monospace;
   font-size: 9px;
@@ -953,10 +929,6 @@
   color: white;
   gap: 16px;
 }
-
-/* =========================================
-   CODE SECTION
-========================================= */
 
 .code-section {
   padding: 85px 5.5%;
@@ -1081,7 +1053,7 @@
   white-space: pre;
 }
 
-.code-line > span {
+.code-line>span {
   color: #53647a;
   user-select: none;
 }
@@ -1123,10 +1095,6 @@
   background: var(--home-green);
 }
 
-/* =========================================
-   LEARNING PATHS
-========================================= */
-
 .paths-section {
   padding: 80px 5.5%;
   border-bottom: 1px solid var(--home-border);
@@ -1139,7 +1107,8 @@
   gap: 14px;
   margin-top: 35px;
 }
-.button-lab{
+
+.button-lab {
   display: flex;
   flex-direction: row;
   gap: 10px;
@@ -1261,10 +1230,6 @@
   transform: translate(3px, -3px);
 }
 
-/* =========================================
-   ROBOT LAB
-========================================= */
-
 .lab-section {
   padding: 85px 5.5%;
   border-bottom: 1px solid var(--home-border);
@@ -1307,20 +1272,20 @@
   border-bottom: 1px solid var(--home-border);
 }
 
-.lab-visual-top > div {
+.lab-visual-top>div {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.lab-visual-top > div span {
+.lab-visual-top>div span {
   color: #74869d;
   font-family: monospace;
   font-size: 9px;
   letter-spacing: 1px;
 }
 
-.lab-visual-top > div strong {
+.lab-visual-top>div strong {
   color: #e4edf8;
   font-size: 15px;
 }
@@ -1348,7 +1313,7 @@
   gap: 5px;
 }
 
-.lab-stat > span {
+.lab-stat>span {
   color: #8a9bb0;
   font-family: monospace;
   font-size: 10px;
@@ -1391,7 +1356,7 @@
   overflow: visible;
 }
 
-.lab-graph svg > path:first-child {
+.lab-graph svg>path:first-child {
   fill: none;
   stroke: #29394b;
   stroke-width: 1;
@@ -1439,10 +1404,6 @@
   color: var(--home-green);
 }
 
-/* =========================================
-   FINAL CTA
-========================================= */
-
 .final-section {
   position: relative;
   isolation: isolate;
@@ -1473,7 +1434,7 @@
   font-size: clamp(42px, 5vw, 64px);
 }
 
-.final-content > p {
+.final-content>p {
   margin: 17px 0 25px;
   color: var(--home-muted);
   font-size: 13px;
@@ -1482,10 +1443,6 @@
 .final-content .primary-action {
   margin: 0 auto;
 }
-
-/* =========================================
-   FRC FIELD SIMULATION
-========================================= */
 
 .frc-simulation {
   position: relative;
@@ -1497,21 +1454,15 @@
   border: 1px solid rgba(122, 173, 255, 0.13);
 }
 
-/* Background grid */
-
 .field-grid {
   position: absolute;
   inset: 0;
   opacity: 0.16;
   background-image:
-    linear-gradient(rgba(122,173,255,.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(122,173,255,.12) 1px, transparent 1px);
+    linear-gradient(rgba(122, 173, 255, .12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(122, 173, 255, .12) 1px, transparent 1px);
   background-size: 24px 24px;
 }
-
-/* =========================================
-   FIELD
-========================================= */
 
 .frc-field {
   position: absolute;
@@ -1531,8 +1482,8 @@
   border: 4px solid #aeb9b7;
   border-radius: 5px;
   box-shadow:
-    0 10px 30px rgba(0,0,0,.35),
-    inset 0 0 25px rgba(0,0,0,.25);
+    0 10px 30px rgba(0, 0, 0, .35),
+    inset 0 0 25px rgba(0, 0, 0, .25);
   overflow: hidden;
 }
 
@@ -1560,7 +1511,7 @@
   left: 50%;
   height: 100%;
   width: 2px;
-  background: rgba(255,255,255,.65);
+  background: rgba(255, 255, 255, .65);
 }
 
 .field-center-circle {
@@ -1570,7 +1521,7 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  border: 2px solid rgba(255,255,255,.55);
+  border: 2px solid rgba(255, 255, 255, .55);
   border-radius: 50%;
 }
 
@@ -1579,7 +1530,7 @@
   top: 15%;
   bottom: 15%;
   width: 13%;
-  border: 2px solid rgba(255,255,255,.45);
+  border: 2px solid rgba(255, 255, 255, .45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1589,7 +1540,7 @@
   font-size: 6px;
   font-weight: 900;
   writing-mode: vertical-rl;
-  color: rgba(255,255,255,.8);
+  color: rgba(255, 255, 255, .8);
   letter-spacing: 1px;
 }
 
@@ -1612,7 +1563,7 @@
   align-items: center;
   background: #83918f;
   border: 2px solid #d2d9d7;
-  box-shadow: 0 3px 8px rgba(0,0,0,.35);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .35);
 }
 
 .field-structure div {
@@ -1634,7 +1585,7 @@
   position: absolute;
   width: 2px;
   height: 100%;
-  background: rgba(255,255,255,.22);
+  background: rgba(255, 255, 255, .22);
   top: 0;
 }
 
@@ -1645,10 +1596,6 @@
 .field-line-two {
   right: 33%;
 }
-
-/* =========================================
-   ROBOT
-========================================= */
 
 .frc-robot {
   position: absolute;
@@ -1662,8 +1609,15 @@
 }
 
 @keyframes robot-idle {
-  0%, 100% { margin-top: 0; }
-  50% { margin-top: -4px; }
+
+  0%,
+  100% {
+    margin-top: 0;
+  }
+
+  50% {
+    margin-top: -4px;
+  }
 }
 
 .robot-shadow {
@@ -1672,12 +1626,10 @@
   height: 75px;
   left: 10px;
   top: 54px;
-  background: rgba(0,0,0,.55);
+  background: rgba(0, 0, 0, .55);
   filter: blur(12px);
   border-radius: 50%;
 }
-
-/* Main chassis */
 
 .robot-chassis {
   position: absolute;
@@ -1770,12 +1722,25 @@
   z-index: 3;
 }
 
-.motor-one { top: 5px; left: 5px; }
-.motor-two { top: 5px; right: 5px; }
-.motor-three { bottom: 5px; left: 5px; }
-.motor-four { bottom: 5px; right: 5px; }
+.motor-one {
+  top: 5px;
+  left: 5px;
+}
 
-/* Bumpers */
+.motor-two {
+  top: 5px;
+  right: 5px;
+}
+
+.motor-three {
+  bottom: 5px;
+  left: 5px;
+}
+
+.motor-four {
+  bottom: 5px;
+  right: 5px;
+}
 
 .robot-bumper {
   position: absolute;
@@ -1783,7 +1748,7 @@
   background: #327bd4;
   border: 2px solid #7aadff;
   border-radius: 4px;
-  box-shadow: 0 3px 5px rgba(0,0,0,.4);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, .4);
 }
 
 .bumper-front,
@@ -1793,8 +1758,13 @@
   left: 22px;
 }
 
-.bumper-front { top: 104px; }
-.bumper-back { top: 22px; }
+.bumper-front {
+  top: 104px;
+}
+
+.bumper-back {
+  top: 22px;
+}
 
 .bumper-left,
 .bumper-right {
@@ -1803,8 +1773,13 @@
   top: 38px;
 }
 
-.bumper-left { left: 15px; }
-.bumper-right { right: 15px; }
+.bumper-left {
+  left: 15px;
+}
+
+.bumper-right {
+  right: 15px;
+}
 
 .robot-number {
   position: absolute;
@@ -1817,9 +1792,6 @@
   font-weight: 900;
   letter-spacing: 1px;
 }
-
-/* Swerve modules */
-
 .swerve-wheel {
   position: absolute;
   z-index: 2;
@@ -1838,12 +1810,26 @@
   border-radius: 2px;
 }
 
-.wheel-fl { left: 8px; top: 35px; }
-.wheel-fr { right: 8px; top: 35px; }
-.wheel-bl { left: 8px; bottom: 22px; }
-.wheel-br { right: 8px; bottom: 22px; }
+.wheel-fl {
+  left: 8px;
+  top: 35px;
+}
 
-/* Intake */
+.wheel-fr {
+  right: 8px;
+  top: 35px;
+}
+
+.wheel-bl {
+  left: 8px;
+  bottom: 22px;
+}
+
+.wheel-br {
+  right: 8px;
+  bottom: 22px;
+}
+
 
 .robot-intake {
   position: absolute;
@@ -1882,9 +1868,6 @@
   left: 29px;
   top: -12px;
 }
-
-/* Elevator */
-
 .robot-elevator {
   position: absolute;
   z-index: 6;
@@ -1904,8 +1887,13 @@
   border-radius: 2px;
 }
 
-.rail-left { left: 4px; }
-.rail-right { right: 4px; }
+.rail-left {
+  left: 4px;
+}
+
+.rail-right {
+  right: 4px;
+}
 
 .elevator-crossbar {
   position: absolute;
@@ -1924,10 +1912,6 @@
   background: #7aadff;
   border-radius: 2px;
 }
-
-/* =========================================
-   FIELD LABELS
-========================================= */
 
 .robot-position {
   position: absolute;
@@ -1964,10 +1948,6 @@
   color: #d9e6f2;
 }
 
-/* =========================================
-   DRIVER STATION
-========================================= */
-
 .driver-station {
   position: absolute;
   z-index: 10;
@@ -1975,10 +1955,10 @@
   right: 15px;
   bottom: 15px;
   background: rgba(17, 27, 37, .96);
-  border: 1px solid rgba(122,173,255,.24);
+  border: 1px solid rgba(122, 173, 255, .24);
   border-radius: 9px;
   padding: 10px 12px;
-  box-shadow: 0 6px 20px rgba(0,0,0,.3);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .3);
   backdrop-filter: blur(8px);
 }
 
@@ -1987,7 +1967,7 @@
   align-items: center;
   justify-content: space-between;
   padding-bottom: 7px;
-  border-bottom: 1px solid rgba(255,255,255,.08);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
 }
 
 .ds-status {
@@ -2041,12 +2021,14 @@
   color: #7aadff;
   letter-spacing: 1px;
 }
-.disclaimer{
-  font-size:8px;
-  color:#8192a2;
+
+.disclaimer {
+  font-size: 8px;
+  color: #8192a2;
   text-align: center;
   margin-bottom: 5px;
 }
+
 .ds-timer strong {
   color: #edf4fa;
   font-size: 18px;
@@ -2057,7 +2039,7 @@
   display: flex;
   align-items: center;
   gap: 15px;
-  border-top: 1px solid rgba(255,255,255,.08);
+  border-top: 1px solid rgba(255, 255, 255, .08);
   padding-top: 8px;
 }
 
@@ -2076,9 +2058,6 @@
   background: #57d99b;
   border-radius: 50%;
 }
-
-/* Legend */
-
 .field-legend {
   position: absolute;
   right: 17px;
@@ -2107,15 +2086,11 @@
   background: #7aadff;
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
-
 @media (max-width: 600px) {
   .frc-simulation {
     height: 350px;
   }
-  
+
   .frc-field {
     width: 90%;
     left: 5%;
@@ -2149,17 +2124,15 @@
   }
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
-
 @media (max-width: 1100px) {
   .engineering-hero {
     padding-top: 55px;
   }
-  .button-lab{
+
+  .button-lab {
     flex-direction: column;
   }
+
   .hero-inner {
     grid-template-columns: 1fr 1fr;
     gap: 25px;
@@ -2226,11 +2199,8 @@
   }
 }
 
-/* =========================================
-   MOBILE
-========================================= */
-
 @media (max-width: 600px) {
+
   .engineering-hero,
   .subsystem-section,
   .code-section,
@@ -2295,7 +2265,7 @@
     padding: 9px 7px;
   }
 
-  .metric-card > span {
+  .metric-card>span {
     font-size: 7px;
   }
 
@@ -2372,7 +2342,7 @@
     font-size: 27px;
   }
 
-  .subsystem-detail > p {
+  .subsystem-detail>p {
     font-size: 12px;
   }
 
@@ -2461,10 +2431,6 @@
   }
 }
 
-/* =========================================
-   SMALL PHONES
-========================================= */
-
 @media (max-width: 380px) {
   .hero-copy h1 {
     font-size: 41px;
@@ -2493,11 +2459,8 @@
   }
 }
 
-/* =========================================
-   REDUCED MOTION
-========================================= */
-
 @media (prefers-reduced-motion: reduce) {
+
   .perscript-home *,
   .perscript-home *::before,
   .perscript-home *::after {

@@ -1,8 +1,3 @@
-
-/* ========================================
-   PID TUNING LAB
-======================================== */
-
 .pid-lab {
   width: 100%;
   max-width: 1200px;
@@ -15,11 +10,6 @@
   max-width: none;
   padding: 0;
 }
-
-/* ========================================
-   HEADER
-======================================== */
-
 .pid-header {
   display: flex;
   flex-wrap: wrap;
@@ -27,7 +17,6 @@
   gap: 8px 12px;
   margin-bottom: 12px;
 }
-
 .pid-title {
   margin: 0;
   font-size: 24px;
@@ -41,11 +30,6 @@
   font-size: 13px;
   line-height: 1.5;
 }
-
-/* ========================================
-   MAIN LAYOUT
-======================================== */
-
 .pid-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(14rem, 1fr);
@@ -80,11 +64,6 @@
   color: #94a3b8;
   font-size: 12px;
 }
-
-/* ========================================
-   SIMULATION
-======================================== */
-
 .pid-simulation {
   min-width: 0;
 }
@@ -100,11 +79,6 @@
   height: auto;
   overflow: visible;
 }
-
-/* ========================================
-   PLAYBACK CONTROLS
-======================================== */
-
 .pid-playback-controls {
   display: flex;
   align-items: center;
@@ -140,10 +114,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ========================================
-   RANGE INPUTS
-======================================== */
-
 .pid-lab input[type="range"] {
   height: 4px;
   accent-color: #7AADFF;
@@ -154,11 +124,6 @@
   outline: 2px solid #7AADFF;
   outline-offset: 4px;
 }
-
-/* ========================================
-   GAINS PANEL
-======================================== */
-
 .pid-gains {
   position: sticky;
   top: 12px;
@@ -184,9 +149,6 @@
 .pid-reset-button:hover {
   color: #a6caff;
 }
-
-/* Gain sliders */
-
 .pid-gain-list {
   display: flex;
   flex-direction: column;
@@ -216,11 +178,6 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-
-/* ========================================
-   RESULTS
-======================================== */
-
 .pid-results {
   display: flex;
   flex-direction: column;
@@ -267,11 +224,6 @@
   font-size: 12px;
   line-height: 1.5;
 }
-
-/* ========================================
-   CHALLENGE SELECTOR
-======================================== */
-
 .pid-challenge-list {
   display: flex;
   flex-wrap: wrap;
@@ -303,11 +255,6 @@
   background: rgba(122, 173, 255, 0.2);
   color: #dbeafe;
 }
-
-/* ========================================
-   EQUIVALENT CODE
-======================================== */
-
 .pid-code-panel {
   margin-top: 12px;
 }
@@ -349,9 +296,6 @@
 .pid-copy-button:hover {
   color: #a6caff;
 }
-
-/* Code block */
-
 .pid-code-block {
   overflow-x: auto;
   margin: 0;
@@ -374,21 +318,11 @@
   font-size: 12px;
   line-height: 1.5;
 }
-
-/* ========================================
-   FOCUS STATES
-======================================== */
-
 .pid-lab button:focus-visible,
 .pid-lab select:focus-visible {
   outline: 2px solid #7AADFF;
   outline-offset: 3px;
 }
-
-/* ========================================
-   RESPONSIVE
-======================================== */
-
 @media (max-width: 767px) {
   .pid-lab {
     padding: 24px 12px;

@@ -1,8 +1,3 @@
-
-/* =========================================
-   PERSCRIPT - NEW PRACTICE WORKSPACE
-========================================= */
-
 .practice-page {
   --workspace-accent: #7AADFF;
   --workspace-bg: #09090B;
@@ -14,9 +9,6 @@
   background: var(--workspace-bg);
   color: var(--workspace-text);
 }
-
-/* Main three-column layout */
-
 .workspace-layout {
   display: grid;
   grid-template-columns:
@@ -31,11 +23,6 @@
   margin: 0 auto;
   border-top: 1px solid var(--workspace-border);
 }
-
-/* =========================================
-   LEFT PANEL - INSTRUCTIONS
-========================================= */
-
 .workspace-instructions {
   display: flex;
   flex-direction: column;
@@ -170,11 +157,6 @@
   opacity: 0.35;
   cursor: not-allowed;
 }
-
-/* =========================================
-   CENTER PANEL - EDITOR
-========================================= */
-
 .workspace-editor {
   display: flex;
   flex-direction: column;
@@ -277,11 +259,6 @@
   background: #94B9FF;
   color: #10141B;
 }
-
-/* =========================================
-   RIGHT PANEL - WORKSPACE
-========================================= */
-
 .workspace-sidebar {
   display: flex;
   flex-direction: column;
@@ -450,9 +427,6 @@
   background: var(--workspace-accent);
   transition: width 0.3s;
 }
-
-/* Tool pages */
-
 .workspace-tool {
   grid-column: 1 / -1;
   min-width: 0;
@@ -535,7 +509,6 @@
   }
 }
 
-/* Mobile */
 @media (max-width: 700px) {
   .workspace-layout {
     display: flex;
@@ -543,8 +516,6 @@
     min-height: 0;
     width: 100%;
   }
-
-  /* Instructions */
   .workspace-instructions {
     padding: 22px 18px;
     border-right: 0;
@@ -567,8 +538,6 @@
   .instruction-navigation {
     padding-top: 22px;
   }
-
-  /* Editor */
   .workspace-editor {
     width: 100%;
     min-width: 0;
@@ -609,8 +578,6 @@
     padding: 10px 6px;
     font-size: 11px;
   }
-
-  /* Sidebar */
   .workspace-sidebar {
     display: flex;
     flex-direction: column;
@@ -638,8 +605,6 @@
     margin-top: 0;
     padding: 12px;
   }
-
-  /* Progress */
   .workspace-progress {
     display: flex;
     flex-direction: column;
@@ -651,8 +616,6 @@
   .progress-track {
     width: 100%;
   }
-
-  /* Tool pages */
   .workspace-tool {
     padding: 14px;
   }

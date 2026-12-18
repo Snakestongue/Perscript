@@ -28,27 +28,33 @@ function Bug() {
   const [copiedId, setCopiedId] = useState(null)
   const [highlightedProblem, setHighlightedProblem] = useState(null);
   const [submittedProblems, setSubmittedProblems] = useState({})
-  
+
   function formatProblemTitle(s) {
     return s
       .split("-")
       .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
       .join(" ");
   }
-
   useEffect(() => {
-    const languageLabel =languages.find((l) => l.value== selectedLanguage)?.label ??selectedLanguage
-    if (problemId){
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth",
+    });
+  }, []);
+  useEffect(() => {
+    const languageLabel = languages.find((l) => l.value == selectedLanguage)?.label ?? selectedLanguage
+    if (problemId) {
       document.title = `Perscript · ${formatProblemTitle(problemId)}`;
       return;
     }
-    const difficultyLabel =selectedDifficulty !== "all"
-      ? difficulties.find((d) => d.value === selectedDifficulty)?.label ?? "": ""
+    const difficultyLabel = selectedDifficulty !== "all"
+      ? difficulties.find((d) => d.value === selectedDifficulty)?.label ?? "" : ""
     document.title = `Perscript · ${difficultyLabel ? `${difficultyLabel} ` : ""}${languageLabel} Debugging Problems`;
   }, [selectedLanguage, selectedDifficulty, problemId]);
 
   useEffect(() => {
-    if (problemId){
+    if (problemId) {
       return
     }
     const isValidLanguage = languageParam && languages.some((l) => l.value === languageParam);
@@ -73,24 +79,24 @@ function Bug() {
     setSelectedLanguage(isValidLanguage ? languageParam : "java");
     setSelectedDifficulty(isValidDifficulty ? difficultyParam : "all");
   }, [languageParam, difficultyParam, problemId, navigate]);
-  
+
   useEffect(() => {
     if (!problemId) {
       return
     }
     const match = problems.find((p) => p.title === problemId);
-    if(!match){
+    if (!match) {
       navigate("/debug", { replace: true });
       return;
     }
-    if(languageParam !== match.language ||difficultyParam !== match.difficulty){
+    if (languageParam !== match.language || difficultyParam !== match.difficulty) {
       navigate(
         `/debug/${match.language}/${match.difficulty}/${match.title}`,
         { replace: true }
       );
       return
     }
-    if(selectedLanguage !== match.language || selectedDifficulty !== match.difficulty){
+    if (selectedLanguage !== match.language || selectedDifficulty !== match.difficulty) {
       setSelectedLanguage(match.language);
       setSelectedDifficulty(match.difficulty);
       return;
@@ -100,17 +106,17 @@ function Bug() {
     const frame1 = requestAnimationFrame(() => {
       const frame2 = requestAnimationFrame(() => {
         const element = document.getElementById(problemId)
-        if(element){
+        if (element) {
           element.scrollIntoView({
             behavior: "smooth",
             block: "start",
           });
         }
       })
-      return ()=> cancelAnimationFrame(frame2)
+      return () => cancelAnimationFrame(frame2)
     });
     return () => cancelAnimationFrame(frame1)
-  },[
+  }, [
     problemId,
     languageParam,
     difficultyParam,
@@ -120,16 +126,16 @@ function Bug() {
   ])
 
   useEffect(() => {
-  if (!problemId) return;
+    if (!problemId) return;
 
-  setHighlightedProblem(problemId);
+    setHighlightedProblem(problemId);
 
-  const timer = setTimeout(() => {
-    setHighlightedProblem(null);
-  }, 3000);
+    const timer = setTimeout(() => {
+      setHighlightedProblem(null);
+    }, 3000);
 
-  return () => clearTimeout(timer);
-}, [problemId]);
+    return () => clearTimeout(timer);
+  }, [problemId]);
 
   function changeLanguage(newLanguage) {
     setSelectedLanguage(newLanguage);
@@ -240,7 +246,7 @@ function Bug() {
                         aria-pressed={difficulty.value === selectedDifficulty}
                         onClick={() => {
                           changeDifficulty(difficulty.value);
-                          window.scrollTo({ top: 0, behavior: "smooth"});
+                          window.scrollTo({ top: 0, behavior: "smooth" });
                         }}
                       >
                         <span className="exercise-step-dot" aria-hidden="true" />
@@ -271,8 +277,7 @@ function Bug() {
                   const isCorrect = isSubmitted && userChoice === problem.CC
 
                   return (
-                    <article  className={`bQ ${
-                        highlightedProblem == problem.title ? "selected-problem" : ""
+                    <article className={`bQ ${highlightedProblem == problem.title ? "selected-problem" : ""
                       }`}
                       id={problem.title}
                       key={problem.id}>
@@ -311,16 +316,16 @@ function Bug() {
                               name={`problem-${problem.title}`}
                               value={choice}
                               checked={userChoice === choice}
-                             onChange={(event) => {
-                              setSelectedChoices({
-                                ...selectedChoices,
-                                [problem.title]: event.target.value,
-                              });
-                              setSubmittedProblems({
-                                ...submittedProblems,
-                                [problem.title]: false,
-                              });
-                            }}
+                              onChange={(event) => {
+                                setSelectedChoices({
+                                  ...selectedChoices,
+                                  [problem.title]: event.target.value,
+                                });
+                                setSubmittedProblems({
+                                  ...submittedProblems,
+                                  [problem.title]: false,
+                                });
+                              }}
                             />
                             <span>{choice}</span>
                           </label>
