@@ -21,7 +21,9 @@ dist-ssr
 *.local
 FRONTEND/src/JSON/
 FRONTEND/src/mocks/lab-desktop/project/.gradle
-
+BACKEND/System/getUserIdentity.js
+BACKEND/supabase/
+oracleJdk-27/
 BACKEND/.agents
 BACKEND/.claude
 BACKEND/.cursor
@@ -41,3 +43,4 @@ FRONTEND/public/google5abe7520d23d8c65.html
 *.sln
 *.sw?
 
+.clerk/

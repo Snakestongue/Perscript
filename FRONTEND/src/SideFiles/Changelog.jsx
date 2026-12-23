@@ -44,7 +44,46 @@ const changelog = [
       },
     ],
   },
+  {
+    version: "V4.1.0",
+    date: "December 22, 2026",
+    title: "Debugging Page Improved",
+    description: "Expansion of the debugging page.",
+    type: "Major",
+    updates: [
+      {
+        category: "New",
+        items: [
+          "Debugging Page fully revamped to include find the line and rewrite code questions.",
+        ],
+      },
+      {
+        category: "Improved",
+        items: [
+          "Debugging Page improved.",
+          "Login System now supports debugging and saves progress",
+        ],
+      },
+      {
+        category: "Bugs",
+        items: [
+          "Bugs: None! If you find one, leave a suggestion",
+        ],
+      },
+      {
+        category: "Known Issues",
+        items: [
+          "**Same as Before, haven't fixed it yet sorry**",
+          "VIM is no longer supported. I'm working on fixing this!",
+          "Telemetry (Smartdashboard) is outdated although it's spread throughout this site!",
+          "TalonFX: Most problems still use set() instead of setThrottle().",
+          "No footer on Changelog.jsx and Problems.jsx"
+        ],
+      },
+    ],
+  },
 ];
+
 
 const categoryStyles = {
   New: "new",
@@ -90,7 +129,7 @@ export default function Changelog() {
             <span className="changelog-current-label">
               CURRENT VERSION
             </span>
-            <h3>{changelog[0]?.version}</h3>
+            <h3>{changelog[1]?.version}</h3>
           </div>
 
           <span className="changelog-status">
@@ -103,7 +142,7 @@ export default function Changelog() {
             <h2>Release history</h2>
           </div>
 
-          {changelog.map((release) => {
+          {[...changelog].reverse().map((release) => {
             const isExpanded = !!expanded[release.version];
 
             return (
@@ -178,7 +217,7 @@ export default function Changelog() {
             href="https://github.com/Snakestongue/Perscript"
             target="_blank"
             rel="noopener noreferrer"
-          >Github</a> and feel free to make a pull request!  
+          >Github</a> and feel free to make a pull request!
           </p>
           <p>If you find another issue/bug please leave a suggestion.</p>
         </footer>

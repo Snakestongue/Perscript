@@ -72,10 +72,6 @@
   text-decoration-color: #fff;
 }
 
-/* =====================================================
-   NAVIGATION
-===================================================== */
-
 .ps-header-navigation {
   position: static;
   flex: 1;
@@ -146,10 +142,6 @@
   background: #7AADFF;
 }
 
-/* =====================================================
-   AUTHENTICATION
-===================================================== */
-
 .ps-header-auth {
   flex: 0 0 auto;
 
@@ -208,10 +200,6 @@
   border-color: #94bcff;
 }
 
-/* =====================================================
-   MEGA MENU CONTAINER
-===================================================== */
-
 .ps-header-dropdown {
   position: absolute;
   top: calc(100% + 1px);
@@ -234,10 +222,6 @@
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
 }
 
-/* =====================================================
-   MEGA MENU LAYOUT
-===================================================== */
-
 .ps-header-mega-layout {
   display: flex;
   flex-direction: column;
@@ -245,10 +229,6 @@
 
   padding: 26px;
 }
-
-/* =====================================================
-   MEGA MENU HEADING
-===================================================== */
 
 .ps-header-mega-heading {
   display: flex;
@@ -282,10 +262,6 @@
   font-size: 13px;
   line-height: 1.5;
 }
-
-/* =====================================================
-   MEGA MENU LINKS
-===================================================== */
 
 .ps-header-mega-links {
   display: grid;
@@ -330,10 +306,6 @@
   line-height: 1.5;
 }
 
-/* =====================================================
-   MEGA MENU CTA
-===================================================== */
-
 .ps-header-mega-cta {
   display: flex;
   align-items: center;
@@ -356,19 +328,27 @@
   color: #b0d0ff;
 }
 
-/* =====================================================
-   ACCESSIBILITY
-===================================================== */
-
 .ps-header button:focus-visible,
 .ps-header a:focus-visible {
   outline: 2px solid #7AADFF;
   outline-offset: 3px;
 }
 
-/* =====================================================
-   RESPONSIVE: TABLETS
-===================================================== */
+.ps-header-new-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 7px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #dc2626;
+  color: white;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+  vertical-align: middle;
+}
 
 @media (max-width: 1100px) {
   .ps-header-inner {
@@ -391,10 +371,6 @@
     padding: 0 10px;
   }
 }
-
-/* =====================================================
-   RESPONSIVE: MOBILE
-===================================================== */
 
 @media (max-width: 750px) {
   .ps-header {
@@ -433,10 +409,6 @@
     border-left: none;
   }
 }
-
-/* =====================================================
-   RESPONSIVE: SMALL PHONES
-===================================================== */
 
 @media (max-width: 450px) {
   .ps-header-inner {

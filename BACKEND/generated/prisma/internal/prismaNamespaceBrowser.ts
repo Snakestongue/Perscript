@@ -55,7 +55,12 @@ export const ModelName = {
   Problem: 'Problem',
   ProblemCompletion: 'ProblemCompletion',
   SavedCode: 'SavedCode',
-  TeamNumber: 'TeamNumber'
+  TeamNumber: 'TeamNumber',
+  Course: 'Course',
+  Lesson: 'Lesson',
+  LessonPrerequisite: 'LessonPrerequisite',
+  LessonCompletion: 'LessonCompletion',
+  DebugSubmission: 'DebugSubmission'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -125,6 +130,71 @@ export const TeamNumberScalarFieldEnum = {
 } as const
 
 export type TeamNumberScalarFieldEnum = (typeof TeamNumberScalarFieldEnum)[keyof typeof TeamNumberScalarFieldEnum]
+
+
+export const CourseScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  slug: 'slug',
+  description: 'description',
+  level: 'level',
+  language: 'language',
+  order: 'order',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CourseScalarFieldEnum = (typeof CourseScalarFieldEnum)[keyof typeof CourseScalarFieldEnum]
+
+
+export const LessonScalarFieldEnum = {
+  id: 'id',
+  courseId: 'courseId',
+  title: 'title',
+  slug: 'slug',
+  description: 'description',
+  content: 'content',
+  order: 'order',
+  duration: 'duration'
+} as const
+
+export type LessonScalarFieldEnum = (typeof LessonScalarFieldEnum)[keyof typeof LessonScalarFieldEnum]
+
+
+export const LessonPrerequisiteScalarFieldEnum = {
+  lessonId: 'lessonId',
+  prerequisiteId: 'prerequisiteId'
+} as const
+
+export type LessonPrerequisiteScalarFieldEnum = (typeof LessonPrerequisiteScalarFieldEnum)[keyof typeof LessonPrerequisiteScalarFieldEnum]
+
+
+export const LessonCompletionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  lessonId: 'lessonId',
+  completedAt: 'completedAt'
+} as const
+
+export type LessonCompletionScalarFieldEnum = (typeof LessonCompletionScalarFieldEnum)[keyof typeof LessonCompletionScalarFieldEnum]
+
+
+export const DebugSubmissionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  exerciseId: 'exerciseId',
+  mode: 'mode',
+  language: 'language',
+  answer: 'answer',
+  selectedLine: 'selectedLine',
+  code: 'code',
+  correct: 'correct',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DebugSubmissionScalarFieldEnum = (typeof DebugSubmissionScalarFieldEnum)[keyof typeof DebugSubmissionScalarFieldEnum]
 
 
 export const SortOrder = {

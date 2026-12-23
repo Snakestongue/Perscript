@@ -8,9 +8,9 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ClerkProvider
       publishableKey={import.meta.env.VITE_CLERK_PUBLISHABLE_KEY}
-      signInForceRedirectUrl="https://snakestongue.github.io/Perscript/"
-      signUpForceRedirectUrl="https://snakestongue.github.io/Perscript/"
-      afterSignOutUrl="https://snakestongue.github.io/Perscript/"
+      signInForceRedirectUrl="http://localhost:5173/Perscript/"
+      signUpForceRedirectUrl="http://localhost:5173/Perscript/"
+      afterSignOutUrl="http://localhost:5173/Perscript/"//"https://snakestongue.github.io/Perscript/"
     >
       <RoutesPage />
     </ClerkProvider>

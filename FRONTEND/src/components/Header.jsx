@@ -63,19 +63,19 @@ const menuData = {
     description: "Learn to identify and fix common programming mistakes.",
     links: [
       {
-        to: "/debug/java/all",
-        title: "Java debugging",
-        description: "Find and fix Java programming errors.",
+        to: "/debug/java/all/mcq",
+        title: "Multiple Choice",
+        description: "Identify bugs in Java code through multiple-choice questions.",
       },
       {
-        to: "/debug/python/all",
-        title: "Python debugging",
-        description: "Find and fix Python programming errors.",
+        to: "/debug/java/all/line",
+        title: "Find the Line",
+        description: "Locate faulty lines in Java code.",
       },
       {
-        to: "/debug/c++/all",
-        title: "C++ debugging",
-        description: "Find and fix common C++ programming errorss.",
+        to: "/debug/java/all/fix",
+        title: "Fix the Code",
+        description: "Rewrite Java code to correct programming errors.",
       },
     ],
     cta: "/debug",
@@ -198,6 +198,10 @@ function Header() {
               {navItems.map(({ label, index }) => (
                 <button key={index} {...triggerProps(index)}>
                   {label}
+
+                  {index === 1 && (
+                    <span className="ps-header-new-badge">NEW</span>
+                  )}
 
                   {activeIndex === index && (
                     <motion.span

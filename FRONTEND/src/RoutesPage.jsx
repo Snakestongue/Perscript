@@ -59,7 +59,7 @@ function RoutesPage() {
               <Route path="/" element={<App />} />
               <Route path="/debug/" element={<Bug />} />
               <Route path="/debug/:language/:difficulty/" element={<Bug />} />
-              <Route path="/debug/:language/:difficulty/:problemId/" element={<Bug />} />
+              <Route path="/debug/:language/:difficulty/:mode/" element={<Bug />} />
               <Route path="/privacy-policy/" element={<PP />} />
               <Route path="/suggestion/" element={<Sug />} />
               <Route path="*" element={<Random />} />

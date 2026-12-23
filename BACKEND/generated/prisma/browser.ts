@@ -42,3 +42,28 @@ export type SavedCode = Prisma.SavedCodeModel
  * 
  */
 export type TeamNumber = Prisma.TeamNumberModel
+/**
+ * Model Course
+ * 
+ */
+export type Course = Prisma.CourseModel
+/**
+ * Model Lesson
+ * 
+ */
+export type Lesson = Prisma.LessonModel
+/**
+ * Model LessonPrerequisite
+ * 
+ */
+export type LessonPrerequisite = Prisma.LessonPrerequisiteModel
+/**
+ * Model LessonCompletion
+ * 
+ */
+export type LessonCompletion = Prisma.LessonCompletionModel
+/**
+ * Model DebugSubmission
+ * 
+ */
+export type DebugSubmission = Prisma.DebugSubmissionModel

@@ -2853,22 +2853,6 @@ pre code {
     grid-template-columns: 1fr;
   }
 
-  .mobile-nav {
-    position: sticky;
-    inset-block-start: var(--header-height);
-    z-index: calc(var(--z-header) - 1);
-    min-height: 3.75rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 2fr;
-    align-items: center;
-    gap: 0.2rem;
-    padding: 0.5rem;
-    border-block-end: 1px solid var(--line);
-    background: oklch(0.12 0.003 260 / 0.96);
-    backdrop-filter: blur(16px);
-    isolation: isolate;
-    inset-block-start: calc(var(--header-height) - 5px);
-  }
 
   .mobile-nav-link {
     position: relative;
@@ -3248,4 +3232,22 @@ pre code {
 .program-buttons[data-complete="true"] .exercise-step-dot {
   background-color: #22c55e;
   border-color: #22c55e;
+}
+@media (max-width: 750px){
+    .mobile-nav {
+    position: sticky;
+    inset-block-start: var(--header-height);
+    z-index: calc(var(--z-header) - 1);
+    min-height: 3.75rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 2fr;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.5rem;
+    border-block-end: 1px solid var(--line);
+    background: oklch(0.12 0.003 260 / 0.96);
+    backdrop-filter: blur(16px);
+    isolation: isolate;
+    inset-block-start: calc(var(--header-height) - 5px);
+  }
 }

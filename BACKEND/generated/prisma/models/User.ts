@@ -191,6 +191,8 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   completions?: Prisma.ProblemCompletionListRelationFilter
+  debugSubmissions?: Prisma.DebugSubmissionListRelationFilter
+  lessonCompletions?: Prisma.LessonCompletionListRelationFilter
   savedCode?: Prisma.SavedCodeListRelationFilter
 }
 
@@ -202,6 +204,8 @@ export type UserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   completions?: Prisma.ProblemCompletionOrderByRelationAggregateInput
+  debugSubmissions?: Prisma.DebugSubmissionOrderByRelationAggregateInput
+  lessonCompletions?: Prisma.LessonCompletionOrderByRelationAggregateInput
   savedCode?: Prisma.SavedCodeOrderByRelationAggregateInput
 }
 
@@ -216,6 +220,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   completions?: Prisma.ProblemCompletionListRelationFilter
+  debugSubmissions?: Prisma.DebugSubmissionListRelationFilter
+  lessonCompletions?: Prisma.LessonCompletionListRelationFilter
   savedCode?: Prisma.SavedCodeListRelationFilter
 }, "id" | "clerkId" | "username" | "email">
 
@@ -251,6 +257,8 @@ export type UserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   completions?: Prisma.ProblemCompletionCreateNestedManyWithoutUserInput
+  debugSubmissions?: Prisma.DebugSubmissionCreateNestedManyWithoutUserInput
+  lessonCompletions?: Prisma.LessonCompletionCreateNestedManyWithoutUserInput
   savedCode?: Prisma.SavedCodeCreateNestedManyWithoutUserInput
 }
 
@@ -262,6 +270,8 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   completions?: Prisma.ProblemCompletionUncheckedCreateNestedManyWithoutUserInput
+  debugSubmissions?: Prisma.DebugSubmissionUncheckedCreateNestedManyWithoutUserInput
+  lessonCompletions?: Prisma.LessonCompletionUncheckedCreateNestedManyWithoutUserInput
   savedCode?: Prisma.SavedCodeUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -273,6 +283,8 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completions?: Prisma.ProblemCompletionUpdateManyWithoutUserNestedInput
+  debugSubmissions?: Prisma.DebugSubmissionUpdateManyWithoutUserNestedInput
+  lessonCompletions?: Prisma.LessonCompletionUpdateManyWithoutUserNestedInput
   savedCode?: Prisma.SavedCodeUpdateManyWithoutUserNestedInput
 }
 
@@ -284,6 +296,8 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completions?: Prisma.ProblemCompletionUncheckedUpdateManyWithoutUserNestedInput
+  debugSubmissions?: Prisma.DebugSubmissionUncheckedUpdateManyWithoutUserNestedInput
+  lessonCompletions?: Prisma.LessonCompletionUncheckedUpdateManyWithoutUserNestedInput
   savedCode?: Prisma.SavedCodeUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -386,6 +400,34 @@ export type UserUpdateOneRequiredWithoutSavedCodeNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSavedCodeInput, Prisma.UserUpdateWithoutSavedCodeInput>, Prisma.UserUncheckedUpdateWithoutSavedCodeInput>
 }
 
+export type UserCreateNestedOneWithoutLessonCompletionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLessonCompletionsInput, Prisma.UserUncheckedCreateWithoutLessonCompletionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLessonCompletionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutLessonCompletionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLessonCompletionsInput, Prisma.UserUncheckedCreateWithoutLessonCompletionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLessonCompletionsInput
+  upsert?: Prisma.UserUpsertWithoutLessonCompletionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLessonCompletionsInput, Prisma.UserUpdateWithoutLessonCompletionsInput>, Prisma.UserUncheckedUpdateWithoutLessonCompletionsInput>
+}
+
+export type UserCreateNestedOneWithoutDebugSubmissionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDebugSubmissionsInput, Prisma.UserUncheckedCreateWithoutDebugSubmissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDebugSubmissionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutDebugSubmissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDebugSubmissionsInput, Prisma.UserUncheckedCreateWithoutDebugSubmissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDebugSubmissionsInput
+  upsert?: Prisma.UserUpsertWithoutDebugSubmissionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDebugSubmissionsInput, Prisma.UserUpdateWithoutDebugSubmissionsInput>, Prisma.UserUncheckedUpdateWithoutDebugSubmissionsInput>
+}
+
 export type UserCreateWithoutCompletionsInput = {
   id?: string
   clerkId?: string | null
@@ -393,6 +435,8 @@ export type UserCreateWithoutCompletionsInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  debugSubmissions?: Prisma.DebugSubmissionCreateNestedManyWithoutUserInput
+  lessonCompletions?: Prisma.LessonCompletionCreateNestedManyWithoutUserInput
   savedCode?: Prisma.SavedCodeCreateNestedManyWithoutUserInput
 }
 
@@ -403,6 +447,8 @@ export type UserUncheckedCreateWithoutCompletionsInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  debugSubmissions?: Prisma.DebugSubmissionUncheckedCreateNestedManyWithoutUserInput
+  lessonCompletions?: Prisma.LessonCompletionUncheckedCreateNestedManyWithoutUserInput
   savedCode?: Prisma.SavedCodeUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -429,6 +475,8 @@ export type UserUpdateWithoutCompletionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  debugSubmissions?: Prisma.DebugSubmissionUpdateManyWithoutUserNestedInput
+  lessonCompletions?: Prisma.LessonCompletionUpdateManyWithoutUserNestedInput
   savedCode?: Prisma.SavedCodeUpdateManyWithoutUserNestedInput
 }
 
@@ -439,6 +487,8 @@ export type UserUncheckedUpdateWithoutCompletionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  debugSubmissions?: Prisma.DebugSubmissionUncheckedUpdateManyWithoutUserNestedInput
+  lessonCompletions?: Prisma.LessonCompletionUncheckedUpdateManyWithoutUserNestedInput
   savedCode?: Prisma.SavedCodeUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -450,6 +500,8 @@ export type UserCreateWithoutSavedCodeInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   completions?: Prisma.ProblemCompletionCreateNestedManyWithoutUserInput
+  debugSubmissions?: Prisma.DebugSubmissionCreateNestedManyWithoutUserInput
+  lessonCompletions?: Prisma.LessonCompletionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSavedCodeInput = {
@@ -460,6 +512,8 @@ export type UserUncheckedCreateWithoutSavedCodeInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   completions?: Prisma.ProblemCompletionUncheckedCreateNestedManyWithoutUserInput
+  debugSubmissions?: Prisma.DebugSubmissionUncheckedCreateNestedManyWithoutUserInput
+  lessonCompletions?: Prisma.LessonCompletionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSavedCodeInput = {
@@ -486,6 +540,8 @@ export type UserUpdateWithoutSavedCodeInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completions?: Prisma.ProblemCompletionUpdateManyWithoutUserNestedInput
+  debugSubmissions?: Prisma.DebugSubmissionUpdateManyWithoutUserNestedInput
+  lessonCompletions?: Prisma.LessonCompletionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSavedCodeInput = {
@@ -496,6 +552,136 @@ export type UserUncheckedUpdateWithoutSavedCodeInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completions?: Prisma.ProblemCompletionUncheckedUpdateManyWithoutUserNestedInput
+  debugSubmissions?: Prisma.DebugSubmissionUncheckedUpdateManyWithoutUserNestedInput
+  lessonCompletions?: Prisma.LessonCompletionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutLessonCompletionsInput = {
+  id?: string
+  clerkId?: string | null
+  username?: string | null
+  email: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  completions?: Prisma.ProblemCompletionCreateNestedManyWithoutUserInput
+  debugSubmissions?: Prisma.DebugSubmissionCreateNestedManyWithoutUserInput
+  savedCode?: Prisma.SavedCodeCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutLessonCompletionsInput = {
+  id?: string
+  clerkId?: string | null
+  username?: string | null
+  email: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  completions?: Prisma.ProblemCompletionUncheckedCreateNestedManyWithoutUserInput
+  debugSubmissions?: Prisma.DebugSubmissionUncheckedCreateNestedManyWithoutUserInput
+  savedCode?: Prisma.SavedCodeUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutLessonCompletionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLessonCompletionsInput, Prisma.UserUncheckedCreateWithoutLessonCompletionsInput>
+}
+
+export type UserUpsertWithoutLessonCompletionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLessonCompletionsInput, Prisma.UserUncheckedUpdateWithoutLessonCompletionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLessonCompletionsInput, Prisma.UserUncheckedCreateWithoutLessonCompletionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLessonCompletionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLessonCompletionsInput, Prisma.UserUncheckedUpdateWithoutLessonCompletionsInput>
+}
+
+export type UserUpdateWithoutLessonCompletionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completions?: Prisma.ProblemCompletionUpdateManyWithoutUserNestedInput
+  debugSubmissions?: Prisma.DebugSubmissionUpdateManyWithoutUserNestedInput
+  savedCode?: Prisma.SavedCodeUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLessonCompletionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completions?: Prisma.ProblemCompletionUncheckedUpdateManyWithoutUserNestedInput
+  debugSubmissions?: Prisma.DebugSubmissionUncheckedUpdateManyWithoutUserNestedInput
+  savedCode?: Prisma.SavedCodeUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutDebugSubmissionsInput = {
+  id?: string
+  clerkId?: string | null
+  username?: string | null
+  email: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  completions?: Prisma.ProblemCompletionCreateNestedManyWithoutUserInput
+  lessonCompletions?: Prisma.LessonCompletionCreateNestedManyWithoutUserInput
+  savedCode?: Prisma.SavedCodeCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutDebugSubmissionsInput = {
+  id?: string
+  clerkId?: string | null
+  username?: string | null
+  email: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  completions?: Prisma.ProblemCompletionUncheckedCreateNestedManyWithoutUserInput
+  lessonCompletions?: Prisma.LessonCompletionUncheckedCreateNestedManyWithoutUserInput
+  savedCode?: Prisma.SavedCodeUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutDebugSubmissionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDebugSubmissionsInput, Prisma.UserUncheckedCreateWithoutDebugSubmissionsInput>
+}
+
+export type UserUpsertWithoutDebugSubmissionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDebugSubmissionsInput, Prisma.UserUncheckedUpdateWithoutDebugSubmissionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDebugSubmissionsInput, Prisma.UserUncheckedCreateWithoutDebugSubmissionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDebugSubmissionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDebugSubmissionsInput, Prisma.UserUncheckedUpdateWithoutDebugSubmissionsInput>
+}
+
+export type UserUpdateWithoutDebugSubmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completions?: Prisma.ProblemCompletionUpdateManyWithoutUserNestedInput
+  lessonCompletions?: Prisma.LessonCompletionUpdateManyWithoutUserNestedInput
+  savedCode?: Prisma.SavedCodeUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDebugSubmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completions?: Prisma.ProblemCompletionUncheckedUpdateManyWithoutUserNestedInput
+  lessonCompletions?: Prisma.LessonCompletionUncheckedUpdateManyWithoutUserNestedInput
+  savedCode?: Prisma.SavedCodeUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -505,11 +691,15 @@ export type UserUncheckedUpdateWithoutSavedCodeInput = {
 
 export type UserCountOutputType = {
   completions: number
+  debugSubmissions: number
+  lessonCompletions: number
   savedCode: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   completions?: boolean | UserCountOutputTypeCountCompletionsArgs
+  debugSubmissions?: boolean | UserCountOutputTypeCountDebugSubmissionsArgs
+  lessonCompletions?: boolean | UserCountOutputTypeCountLessonCompletionsArgs
   savedCode?: boolean | UserCountOutputTypeCountSavedCodeArgs
 }
 
@@ -533,6 +723,20 @@ export type UserCountOutputTypeCountCompletionsArgs<ExtArgs extends runtime.Type
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountDebugSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DebugSubmissionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLessonCompletionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LessonCompletionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountSavedCodeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.SavedCodeWhereInput
 }
@@ -546,6 +750,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   completions?: boolean | Prisma.User$completionsArgs<ExtArgs>
+  debugSubmissions?: boolean | Prisma.User$debugSubmissionsArgs<ExtArgs>
+  lessonCompletions?: boolean | Prisma.User$lessonCompletionsArgs<ExtArgs>
   savedCode?: boolean | Prisma.User$savedCodeArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
@@ -580,6 +786,8 @@ export type UserSelectScalar = {
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clerkId" | "username" | "email" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   completions?: boolean | Prisma.User$completionsArgs<ExtArgs>
+  debugSubmissions?: boolean | Prisma.User$debugSubmissionsArgs<ExtArgs>
+  lessonCompletions?: boolean | Prisma.User$lessonCompletionsArgs<ExtArgs>
   savedCode?: boolean | Prisma.User$savedCodeArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -590,6 +798,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "User"
   objects: {
     completions: Prisma.$ProblemCompletionPayload<ExtArgs>[]
+    debugSubmissions: Prisma.$DebugSubmissionPayload<ExtArgs>[]
+    lessonCompletions: Prisma.$LessonCompletionPayload<ExtArgs>[]
     savedCode: Prisma.$SavedCodePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -994,6 +1204,8 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   completions<T extends Prisma.User$completionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$completionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProblemCompletionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  debugSubmissions<T extends Prisma.User$debugSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$debugSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DebugSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  lessonCompletions<T extends Prisma.User$lessonCompletionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$lessonCompletionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonCompletionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   savedCode<T extends Prisma.User$savedCodeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$savedCodeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SavedCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1444,6 +1656,54 @@ export type User$completionsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.ProblemCompletionScalarFieldEnum | Prisma.ProblemCompletionScalarFieldEnum[]
+}
+
+/**
+ * User.debugSubmissions
+ */
+export type User$debugSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DebugSubmission
+   */
+  select?: Prisma.DebugSubmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DebugSubmission
+   */
+  omit?: Prisma.DebugSubmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DebugSubmissionInclude<ExtArgs> | null
+  where?: Prisma.DebugSubmissionWhereInput
+  orderBy?: Prisma.DebugSubmissionOrderByWithRelationInput | Prisma.DebugSubmissionOrderByWithRelationInput[]
+  cursor?: Prisma.DebugSubmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DebugSubmissionScalarFieldEnum | Prisma.DebugSubmissionScalarFieldEnum[]
+}
+
+/**
+ * User.lessonCompletions
+ */
+export type User$lessonCompletionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LessonCompletion
+   */
+  select?: Prisma.LessonCompletionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LessonCompletion
+   */
+  omit?: Prisma.LessonCompletionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LessonCompletionInclude<ExtArgs> | null
+  where?: Prisma.LessonCompletionWhereInput
+  orderBy?: Prisma.LessonCompletionOrderByWithRelationInput | Prisma.LessonCompletionOrderByWithRelationInput[]
+  cursor?: Prisma.LessonCompletionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LessonCompletionScalarFieldEnum | Prisma.LessonCompletionScalarFieldEnum[]
 }
 
 /**

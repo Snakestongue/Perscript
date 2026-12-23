@@ -16,6 +16,8 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
   completions  ProblemCompletion[]
+  debugSubmissions DebugSubmission[]
+  lessonCompletions LessonCompletion[]
   savedCode    SavedCode[]
 }
 
@@ -114,5 +116,26 @@ model LessonCompletion {
   lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
 
   @@unique([userId, lessonId])
+  @@index([userId])
+}
+model DebugSubmission {
+  id          String   @id @default(cuid())
+  userId      String
+  exerciseId  String
+  mode        String
+  language    String
+
+  answer      String?  @db.Text
+  selectedLine Int?
+  code        String?  @db.Text
+
+  correct     Boolean  @default(false)
+  completedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  attempted Boolean @default(false)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, exerciseId, mode, language])
   @@index([userId])
 }
