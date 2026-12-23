@@ -21,7 +21,6 @@ dist-ssr
 *.local
 FRONTEND/src/JSON/
 FRONTEND/src/mocks/lab-desktop/project/.gradle
-BACKEND/System/getUserIdentity.js
 BACKEND/supabase/
 oracleJdk-27/
 BACKEND/.agents
