@@ -10,7 +10,7 @@ import fixProblems from "../JSON/fix.json";
 import Footer from "../components/Footer.js";
 import "./css/bug.css";
 
-const API_BASE = (import.meta.env.VITE_LOCAL || "").replace(/\/$/, "");
+const API_BASE = (import.meta.env.VITE_LINK || "").replace(/\/$/, "");
 
 const languages = [
   { value: "java", label: "Java" },
