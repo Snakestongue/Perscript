@@ -3,23 +3,23 @@
 // apps unlock as steps are completed, so it is hard to wander off.
 import { findDashboardTopics } from "./gradle.js";
 import { describeProject, findAutoRefs, findRegisteredCommands } from "./autoPlan.js";
+import { LANGUAGES, fileName } from "./languages.js";
 
-export const LESSON_FILE = "src/main/java/frc/robot/subsystems/Elevator.java";
 export const TOPIC = "/SmartDashboard/Elevator Height";
 
-export const STEPS = [
+const lesson1Steps = (L) => [
   {
     id: "open",
     title: "Find the TODO",
-    body: "In VS Code, Elevator.java is open. Find the TODO comment inside periodic().",
-    hint: "It is the last line of the periodic() method: “publish the height so it shows up in the Elastic dashboard”.",
-    done: (s) => s.openedLessonFile && s.todoVisited,
+    body: `In VS Code, ${fileName(L.lessonFiles.l1)} is open. Find the TODO comment inside ${L.periodicName}.`,
+    hint: `It is the last line of the ${L.periodicName} method: “publish the height so it shows up in the Elastic dashboard”.`,
+    done: (s) => s.openedLessonFile && (s.todoVisited || s.publishedTopics.includes(TOPIC)),
   },
   {
     id: "publish",
     title: "Publish the height",
     body: "Replace the TODO with a line that sends the elevator height to the dashboard under the name “Elevator Height”.",
-    hint: 'SmartDashboard.putNumber("Elevator Height", getHeightMeters());',
+    hint: L.publishLine,
     done: (s) => s.publishedTopics.includes(TOPIC),
   },
   {
@@ -40,9 +40,8 @@ export const STEPS = [
 
 export const AUTO_NAME = "Score Auto";
 export const COMMAND = "runIntake";
-export const AUTO_FILE = "src/main/java/frc/robot/RobotContainer.java";
 
-export const STEPS_2 = [
+const lesson2Steps = (L) => [
   {
     id: "auto",
     title: "Create the auto",
@@ -59,16 +58,16 @@ export const STEPS_2 = [
   },
   {
     id: "register",
-    title: "Register it in Java",
-    body: `In RobotContainer.java, replace TODO 1 with a line that registers “${COMMAND}” so the auto can find it.`,
-    hint: `NamedCommands.registerCommand("${COMMAND}", intake.runIntakeCommand());`,
+    title: `Register it in ${L.label}`,
+    body: `In ${fileName(L.lessonFiles.l2)}, replace TODO 1 with a line that registers “${COMMAND}” so the auto can find it.`,
+    hint: L.registerHint,
     done: (s) => s.registered.includes(COMMAND),
   },
   {
     id: "return",
     title: "Return the auto",
-    body: `Replace TODO 2 so getAutonomousCommand() returns the PathPlanner auto named “${AUTO_NAME}”.`,
-    hint: `return new PathPlannerAuto("${AUTO_NAME}");`,
+    body: `Replace TODO 2 so ${L.autoGetter} returns the PathPlanner auto named “${AUTO_NAME}”.`,
+    hint: L.returnHint,
     done: (s) => s.autoRefs.includes(AUTO_NAME),
   },
   {
@@ -87,12 +86,15 @@ export const STEPS_2 = [
   },
 ];
 
-export const LESSONS = [
-  { id: "l1", title: "Lesson 1: Publish a value", file: LESSON_FILE, steps: STEPS, apps: ["code", "elastic"] },
-  { id: "l2", title: "Lesson 2: Your first auto", file: AUTO_FILE, steps: STEPS_2, apps: ["code", "elastic", "pathplanner", "ds"] },
-];
+export const lessonsFor = (lang) => {
+  const L = LANGUAGES[lang];
+  return [
+    { id: "l1", title: "Lesson 1: Publish a value", file: L.lessonFiles.l1, steps: lesson1Steps(L), apps: ["code", "elastic"] },
+    { id: "l2", title: "Lesson 2: Your first auto", file: L.lessonFiles.l2, steps: lesson2Steps(L), apps: ["code", "elastic", "pathplanner", "ds"] },
+  ];
+};
 
-export function lessonState({ files, deploy, openedLessonFile, todoVisited, widgets = [], project = { autos: {}, paths: {} }, commandRuns = [] }) {
+export function lessonState({ lang = "java", files, deploy, openedLessonFile, todoVisited, widgets = [], project = { autos: {}, paths: {} }, commandRuns = [] }) {
   const described = describeProject(project);
   const mine = described.autos[AUTO_NAME];
   return {
@@ -100,10 +102,10 @@ export function lessonState({ files, deploy, openedLessonFile, todoVisited, widg
     todoVisited,
     widgets,
     placedTopics: widgets.map((w) => w.topic),
-    publishedTopics: findDashboardTopics(files).map((t) => t.name),
+    publishedTopics: findDashboardTopics(files, lang).map((t) => t.name),
     deployedTopics: deploy?.ok ? (deploy.topics || []).map((t) => t.name) : [],
-    registered: findRegisteredCommands(files),
-    autoRefs: findAutoRefs(files),
+    registered: findRegisteredCommands(files, lang),
+    autoRefs: findAutoRefs(files, lang),
     auto2: { hasAuto: !!mine && mine.paths.includes("Pickup"), hasCommand: !!mine && mine.commands.includes(COMMAND) },
     deployedAuto: deploy?.ok ? deploy.autonomous?.name ?? null : null,
     deployedRegistered: deploy?.ok ? deploy.registered || [] : [],
@@ -112,7 +114,7 @@ export function lessonState({ files, deploy, openedLessonFile, todoVisited, widg
 }
 
 // Index of the first unfinished step (steps.length when all are done).
-export function currentStep(state, steps = STEPS) {
+export function currentStep(state, steps) {
   const i = steps.findIndex((st) => !st.done(state));
   return i === -1 ? steps.length : i;
 }

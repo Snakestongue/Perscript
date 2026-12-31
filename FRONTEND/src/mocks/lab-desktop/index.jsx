@@ -9,14 +9,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import VsCode from "./VsCode.jsx";
-import { AUTO_FILE, LESSON_FILE, LESSONS, TOPIC, currentStep, lessonState } from "./lesson.js";
+import { TOPIC, currentStep, lessonState, lessonsFor } from "./lesson.js";
+import { LANGUAGES, startFiles } from "./languages.js";
 import { findAutoRefs, findRegisteredCommands, planAuto, describeProject } from "./autoPlan.js";
 import DriverStation from "./DriverStation.jsx";
 
 const BASE = import.meta.env.BASE_URL;
-const raw = import.meta.glob("./project/**/*", { query: "?raw", import: "default", eager: true });
-const INITIAL_FILES = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k.replace("./project/", ""), v]));
-const FILES_KEY = "labDesktopFiles";
+const LANG_KEY = "labDesktopLang";
+// Edits are saved per language and lesson, so half-finished code in one can never block another.
+// Java lesson 1 keeps the original key so edits made before are not lost.
+const filesKey = (lang, lessonId) => (lang === "java" && lessonId === "l1" ? "labDesktopFiles" : `labDesktopFiles:${lang}:${lessonId}`);
 const DEPLOY_KEY = "labRobotDeploy";
 const SCALE_KEY = "labDesktopScale";
 
@@ -35,9 +37,26 @@ const APPS = [
 const load = (key, fallback) => { try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch { return fallback; } };
 const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage unavailable */ } };
 
-function loadFiles() {
-  const saved = load(FILES_KEY, {});
-  return { ...INITIAL_FILES, ...Object.fromEntries(Object.entries(saved).filter(([k]) => k in INITIAL_FILES)) };
+function loadLang() {
+  const saved = load(LANG_KEY, "java");
+  return saved in LANGUAGES ? saved : "java";
+}
+
+// A lesson's starting files with the student's saved edits for that language on top.
+function loadFiles(lang, lessonId) {
+  const start = startFiles(lang, lessonId);
+  const saved = load(filesKey(lang, lessonId), {});
+  return { ...start, ...Object.fromEntries(Object.entries(saved).filter(([k]) => k in start)) };
+}
+
+// A deploy left over from another language must not show up as this one's.
+function loadDeploy(lang) {
+  try {
+    const d = JSON.parse(sessionStorage.getItem(DEPLOY_KEY) || "null");
+    if (!d || (d.lang ?? "java") === lang) return d;
+    sessionStorage.removeItem(DEPLOY_KEY);
+  } catch { /* ignore */ }
+  return null;
 }
 
 // Keep a window fully inside the usable area and within its size limits.
@@ -48,19 +67,10 @@ function clampWin(id, win, W, H) {
   return { ...win, w, h, x: Math.min(Math.max(win.x, 0), Math.max(0, W - w)), y: Math.min(Math.max(win.y, 0), Math.max(0, usableH - h)) };
 }
 
-const ELEVATOR = "src/main/java/frc/robot/subsystems/Elevator.java";
-
 // Window layout a lesson starts with (the desktop tiles it once it knows its size).
 function freshWins(id) {
   const open = (apps) => Object.fromEntries(["code", "elastic", "pathplanner", "ds"].map((a, i) => [a, { open: apps.includes(a), min: false, max: false, x: 8 + i * 24, y: 8 + i * 24, w: 560, h: 380, z: 11 - i }]));
   return open(id === "l2" ? ["code", "elastic", "pathplanner", "ds"] : ["code"]);
-}
-
-// Project files a lesson starts with. Lesson 2 begins with lesson 1's elevator line already written.
-function startFiles(id) {
-  const f = { ...INITIAL_FILES };
-  if (id === "l2" && f[ELEVATOR]) f[ELEVATOR] = f[ELEVATOR].replace(/ *\/\/ TODO: publish the height.*/, '    SmartDashboard.putNumber("Elevator Height", getHeightMeters());');
-  return f;
 }
 
 // The apps keep their own state (Elastic's layout lives in this origin's storage), so a reset clears it.
@@ -82,7 +92,7 @@ function Clock() {
   return <span>{now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span>;
 }
 
-function Guide({ lessons, lessonId, setLessonId, unlocked, steps, state, current, freePlay, toggleFreePlay, placed, picked, onFullscreen, onResetLesson, onResetLab }) {
+function Guide({ lang, setLang, lessons, lessonId, setLessonId, unlocked, steps, state, current, freePlay, toggleFreePlay, placed, picked, onFullscreen, onResetLesson, onResetLab }) {
   const [hintFor, setHintFor] = useState(null); // the step whose hint is showing
   const showHint = hintFor === current;
   const step = steps[current];
@@ -90,6 +100,14 @@ function Guide({ lessons, lessonId, setLessonId, unlocked, steps, state, current
     <aside className="flex w-80 shrink-0 flex-col gap-3 overflow-y-auto border-r border-zinc-700  p-3 text-sm max-md:w-56" aria-label="Lesson guide">
       <div>
         <p className="text-[11px] uppercase tracking-wider text-slate-500">Robot Lab</p>
+        <div className="mt-1 flex gap-1" role="group" aria-label="Robot language">
+          {Object.values(LANGUAGES).map((l) => (
+            <button key={l.id} type="button" aria-pressed={l.id === lang} onClick={() => setLang(l.id)}
+              className={`flex-1 rounded-[0.45rem] border px-2 py-1 text-xs font-bold transition-colors duration-150 ${l.id === lang ? "border-[#7AADFF] bg-[#7AADFF]/20 text-white" : "border-white/[0.39] text-slate-300 hover:border-white/60 hover:bg-white/5"}`}>
+              {l.label}
+            </button>
+          ))}
+        </div>
         <div className="mt-1 flex flex-col gap-1" role="tablist" aria-label="Lessons">
           {lessons.map((l, i) => {
             const open = i === 0 || unlocked;
@@ -159,8 +177,9 @@ export default function LabDesktop() {
   const stage = useRef(null);
   const zTop = useRef(10);
   const [size, setSize] = useState({ w: 900, h: 560 });
-  const [files, setFiles] = useState(loadFiles);
-  const [deploy, setDeploy] = useState(() => { try { return JSON.parse(sessionStorage.getItem(DEPLOY_KEY) || "null"); } catch { return null; } });
+  const [lang, setLang] = useState(loadLang);
+  const [files, setFiles] = useState(() => loadFiles(lang, "l1"));
+  const [deploy, setDeploy] = useState(() => loadDeploy(lang));
   const [scale, setScale] = useState(() => (SCALES.includes(load(SCALE_KEY, 1)) ? load(SCALE_KEY, 1) : 1));
   const [freePlay, setFreePlay] = useState(false);
   const [widgets, setWidgets] = useState([]); // tiles Elastic reports on its grid
@@ -177,18 +196,20 @@ export default function LabDesktop() {
   const [toast, setToast] = useState("");
   const [wins, setWins] = useState(() => freshWins("l1"));
   const [epoch, setEpoch] = useState(0); // bumps to reload the app iframes
-  const snapshots = useRef({}); // per-lesson progress kept while you look at another lesson
+  const snapshots = useRef({}); // progress per language and lesson, kept while you look at another one
   const sizeRef = useRef(size);
   useEffect(() => { sizeRef.current = size; }, [size]);
   const filesRef = useRef(files);
   const projectRef = useRef(project);
   const lessonRef = useRef("l1");
-  useEffect(() => { filesRef.current = files; projectRef.current = project; lessonRef.current = lessonId; }, [files, project, lessonId]);
+  const langRef = useRef(lang);
+  useEffect(() => { filesRef.current = files; projectRef.current = project; lessonRef.current = lessonId; langRef.current = lang; }, [files, project, lessonId, lang]);
 
   const lessonMode = !freePlay;
-  const lesson = LESSONS.find((l) => l.id === lessonId);
-  const lessonFile = lessonId === "l1" ? LESSON_FILE : AUTO_FILE;
-  const state = useMemo(() => lessonState({ files, deploy, openedLessonFile, todoVisited, widgets, project, commandRuns }), [files, deploy, openedLessonFile, todoVisited, widgets, project, commandRuns]);
+  const lessons = useMemo(() => lessonsFor(lang), [lang]);
+  const lesson = lessons.find((l) => l.id === lessonId);
+  const lessonFile = LANGUAGES[lang].lessonFiles[lessonId];
+  const state = useMemo(() => lessonState({ lang, files, deploy, openedLessonFile, todoVisited, widgets, project, commandRuns }), [lang, files, deploy, openedLessonFile, todoVisited, widgets, project, commandRuns]);
   const current = currentStep(state, lesson.steps);
   const elasticUnlocked = freePlay || lessonId === "l2" || current >= 3;
   const deployEnabled = freePlay || current >= (lessonId === "l1" ? 2 : 4);
@@ -258,7 +279,11 @@ export default function LabDesktop() {
     return () => ro.disconnect();
   }, [tile]);
 
-  useEffect(() => { save(FILES_KEY, Object.fromEntries(Object.entries(files).filter(([k, v]) => v !== INITIAL_FILES[k]))); }, [files]);
+  useEffect(() => {
+    const start = startFiles(lang, lessonId);
+    save(filesKey(lang, lessonId), Object.fromEntries(Object.entries(files).filter(([k, v]) => v !== start[k])));
+  }, [lang, lessonId, files]);
+  useEffect(() => { save(LANG_KEY, lang); }, [lang]);
   useEffect(() => { save(SCALE_KEY, scale); }, [scale]);
 
   const patch = (id, p) => setWins((w) => ({ ...w, [id]: { ...w[id], ...p } }));
@@ -278,10 +303,10 @@ export default function LabDesktop() {
   const onDeploy = useCallback((base) => {
     // The robot program as the dashboard's simulated robot sees it: topics, registered commands, autonomous plan.
     const f = filesRef.current, proj = projectRef.current;
-    const registered = findRegisteredCommands(f);
-    const autoName = findAutoRefs(f)[0] ?? null;
+    const registered = findRegisteredCommands(f, langRef.current);
+    const autoName = findAutoRefs(f, langRef.current)[0] ?? null;
     const timeline = autoName && proj.autos[autoName] ? planAuto(autoName, proj) : null;
-    const result = { ...base, registered, autonomous: timeline ? { name: autoName, timeline } : null };
+    const result = { ...base, lang: langRef.current, registered, autonomous: timeline ? { name: autoName, timeline } : null };
     setDeploy(result);
     try { sessionStorage.setItem(DEPLOY_KEY, JSON.stringify(result)); } catch { /* ignore */ }
     try { const ch = new BroadcastChannel("lab-robot"); ch.postMessage({ type: "deploy", ...result }); ch.close(); } catch { /* ignore */ }
@@ -345,13 +370,14 @@ export default function LabDesktop() {
     window.addEventListener("pointerup", up);
   };
 
-  const hasProgress = () => Object.entries(files).some(([k, v]) => v !== startFiles(lessonId)[k]) || !!deploy || commandRuns.length > 0 || Object.keys(project.autos).length > 0 || widgets.length > 0;
+  const hasProgress = () => Object.entries(files).some(([k, v]) => v !== startFiles(lang, lessonId)[k]) || !!deploy || commandRuns.length > 0 || Object.keys(project.autos).length > 0 || widgets.length > 0;
   const bundle = () => ({ elastic: readElasticStorage(), project, files, wins, deploy, openedLessonFile, todoVisited, commandRuns, log, dsState });
 
   // Put the desktop back to a lesson's starting point (or a saved snapshot of it) and reload the apps.
-  const loadLesson = (id, snap) => {
+  const loadLesson = (nextLang, id, snap, files = startFiles(nextLang, id)) => {
     wipeAppStorage();
-    const next = snap ?? { files: startFiles(id), wins: freshWins(id), deploy: null, openedLessonFile: false, todoVisited: false, commandRuns: [], log: [], dsState: { mode: "teleop", enabled: false } };
+    const next = snap ?? { files, wins: freshWins(id), deploy: null, openedLessonFile: false, todoVisited: false, commandRuns: [], log: [], dsState: { mode: "teleop", enabled: false } };
+    setLang(nextLang);
     setLessonId(id);
     setFiles(next.files);
     setWins(next.wins);
@@ -378,22 +404,33 @@ export default function LabDesktop() {
     if (!snap) setTimeout(() => tile(sizeRef.current.w, sizeRef.current.h), 0);
   };
 
+  const stash = () => {
+    const key = `${lang}:${lessonId}`;
+    if (hasProgress()) snapshots.current[key] = bundle();
+    else delete snapshots.current[key];
+  };
   const switchLesson = (id) => {
     if (id === lessonId) return;
-    if (hasProgress()) snapshots.current[lessonId] = bundle();
-    else delete snapshots.current[lessonId];
-    loadLesson(id, snapshots.current[id]);
+    stash();
+    loadLesson(lang, id, snapshots.current[`${lang}:${id}`], loadFiles(lang, id));
+  };
+  const switchLang = (next) => {
+    if (next === lang) return;
+    stash();
+    // Edits saved before a page reload are still there the first time you come back to a language.
+    loadLesson(next, lessonId, snapshots.current[`${next}:${lessonId}`], loadFiles(next, lessonId));
   };
   const resetLesson = () => {
     if (!window.confirm("Reset this lesson to its starting point? Your code and the apps go back to the start.")) return;
-    delete snapshots.current[lessonId];
-    loadLesson(lessonId, null);
+    delete snapshots.current[`${lang}:${lessonId}`];
+    loadLesson(lang, lessonId, null);
   };
   const resetLab = () => {
-    if (!window.confirm("Reset the whole lab? Both lessons, all code and every app go back to the start.")) return;
+    if (!window.confirm("Reset the whole lab? Every lesson in every language, all code and every app go back to the start.")) return;
     snapshots.current = {};
+    Object.keys(LANGUAGES).forEach((l) => ["l1", "l2"].forEach((id) => save(filesKey(l, id), {})));
     setFreePlay(false);
-    loadLesson("l1", null);
+    loadLesson(lang, "l1", null);
   };
 
   const topId = useMemo(() => Object.entries(wins).filter(([, w]) => w.open && !w.min).sort((a, b) => b[1].z - a[1].z)[0]?.[0], [wins]);
@@ -408,9 +445,10 @@ export default function LabDesktop() {
     if (app.id === "code") {
       return (
         <VsCode
-          files={files} setFile={(p, t) => setFiles((f) => ({ ...f, [p]: t }))} resetProject={() => { if (freePlay || window.confirm("Reset the project to its starting files?")) setFiles({ ...INITIAL_FILES }); }}
+          key={`${lang}:${lessonId}:${epoch}`} lang={lang} modelRoot={`${lang}/${epoch}/`}
+          files={files} setFile={(p, t) => setFiles((f) => ({ ...f, [p]: t }))} resetProject={() => { if (freePlay || window.confirm("Reset the project to its starting files?")) setFiles(startFiles(lang, lessonId)); }}
           onDeploy={onDeploy} onResult={onResult} onOpenFile={onOpenFile} onCursor={onCursor} editable={editable} lessonFile={lessonFile}
-          deployEnabled={deployEnabled} deployBlockedReason={deployEnabled ? "" : lessonId === "l1" ? "Publish the elevator height first (step 2), then deploy." : "Finish the auto and the Java steps (1 to 4) first, then deploy."} scale={scale}
+          deployEnabled={deployEnabled} deployBlockedReason={deployEnabled ? "" : lessonId === "l1" ? "Publish the elevator height first (step 2), then deploy." : "Finish the auto and the code steps (1 to 4) first, then deploy."} scale={scale}
         />
       );
     }
@@ -422,7 +460,7 @@ export default function LabDesktop() {
 
   return (
     <div className="flex h-full min-h-[32rem] overflow-hidden border" aria-label="Lab desktop">
-      <Guide lessons={LESSONS} lessonId={lessonId} setLessonId={switchLesson} unlocked steps={lesson.steps} state={state} current={current} freePlay={freePlay} toggleFreePlay={toggleFreePlay} placed={placed} picked={picked} onFullscreen={toggleFullscreen} onResetLesson={resetLesson} onResetLab={resetLab} />
+      <Guide lang={lang} setLang={switchLang} lessons={lessons} lessonId={lessonId} setLessonId={switchLesson} unlocked steps={lesson.steps} state={state} current={current} freePlay={freePlay} toggleFreePlay={toggleFreePlay} placed={placed} picked={picked} onFullscreen={toggleFullscreen} onResetLesson={resetLesson} onResetLab={resetLab} />
       <div ref={stage} className="relative min-w-0 flex-1 overflow-hidden" >
         {visibleApps.map((app) => {
           const w = wins[app.id];

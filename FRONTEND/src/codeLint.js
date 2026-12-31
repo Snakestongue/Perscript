@@ -92,7 +92,7 @@ const NO_SEMI_START = /^(if|else|for|while|do|switch|case|default|try|catch|fina
 const DECL = /^(final\s+)?(int|long|short|byte|double|float|boolean|char|String|var|auto)\s+\w+\s*=/;
 const FLOW = /^(return|break|continue|throw)\b/;
 const ASSIGN = /^[A-Za-z_][\w.[\]]*\s*(=|\+=|-=|\*=|\/=)\s*\S/;
-const CALL = /^[A-Za-z_][\w.]*\s*\(.*\)$/;
+const CALL = /^[A-Za-z_](?:\w|\.|::|->)*\s*\(.*\)$/;
 
 function semicolonProblems(clean, lang) {
   if (lang === "python") return [];
@@ -148,5 +148,6 @@ export function attachLint(monaco, editor) {
   const schedule = () => { clearTimeout(timer); timer = setTimeout(run, 400); };
   editor.onDidChangeModelContent(schedule);
   editor.onDidChangeModelLanguage(run);
+  editor.onDidChangeModel(schedule);
   run();
 }

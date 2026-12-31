@@ -1,7 +1,8 @@
-// A pretend Gradle: nothing is compiled or sent anywhere. It checks the Java files for syntax
+// A pretend Gradle: nothing is compiled or sent anywhere. It checks the source files for syntax
 // problems with the site's lint helper, prints output shaped like GradleRIO's, and reports what a
 // "deploy" would publish to the dashboard (SmartDashboard.put* calls found in the code).
 import { lintCode } from "../../codeLint.js";
+import { LANGUAGES } from "./languages.js";
 
 export const ROBORIO_HOST = "roboRIO-0000-FRC.local";
 const PROMPT_HELP = [
@@ -17,48 +18,73 @@ function step(ms, text, kind = "out") {
   return { ms, text, kind };
 }
 
-function compileProblems(files) {
+function compileProblems(files, lang) {
   const out = [];
   for (const [path, code] of Object.entries(files)) {
-    if (!path.endsWith(".java")) continue;
-    for (const m of lintCode(code, "java")) out.push({ path, line: m.startLineNumber, message: m.message });
+    if (!LANGUAGES[lang].isSource(path)) continue;
+    for (const m of lintCode(code, lang)) out.push({ path, line: m.startLineNumber, message: m.message });
   }
   return out;
 }
 
-// SmartDashboard.putNumber("Name", ...) etc. in the Java sources.
-export function findDashboardTopics(files) {
+// SmartDashboard put calls in the robot code.
+export function findDashboardTopics(files, lang = "java") {
+  const L = LANGUAGES[lang];
   const types = { Number: "double", Boolean: "boolean", String: "string" };
   const seen = new Map();
   for (const [path, code] of Object.entries(files)) {
-    if (!path.endsWith(".java")) continue;
-    const noComments = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
-    for (const m of noComments.matchAll(/SmartDashboard\s*\.\s*put(Number|Boolean|String)\s*\(\s*"([^"]+)"/g)) {
+    if (!L.isSource(path)) continue;
+    for (const m of L.stripComments(code).matchAll(L.topicCall)) {
       seen.set(m[2], types[m[1]]);
     }
   }
   return [...seen].map(([name, type]) => ({ name: `/SmartDashboard/${name}`, type }));
 }
 
-function buildSteps(files) {
-  const problems = compileProblems(files);
-  const steps = [step(250, "> Task :compileJava")];
+const COMPILE_TASK = { java: ":compileJava", cpp: ":compileFrcUserProgramLinuxathenaReleaseCpp" };
+
+function buildSteps(files, lang) {
+  const problems = compileProblems(files, lang);
+  const task = COMPILE_TASK[lang];
+  const steps = [step(250, `> Task ${task}`)];
   if (problems.length) {
     for (const p of problems.slice(0, 6)) steps.push(step(120, `${p.path.split("/").pop()}:${p.line}: error: ${p.message}`, "err"));
     if (problems.length > 6) steps.push(step(60, `... ${problems.length - 6} more error(s)`, "err"));
-    steps.push(step(150, ""), step(100, "> Task :compileJava FAILED", "err"), step(150, ""));
+    steps.push(step(150, ""), step(100, `> Task ${task} FAILED`, "err"), step(150, ""));
     steps.push(step(100, "FAILURE: Build failed with an exception.", "err"), step(80, ""));
-    steps.push(step(80, "* What went wrong:", "err"), step(80, "Execution failed for task ':compileJava'.", "err"));
+    steps.push(step(80, "* What went wrong:", "err"), step(80, `Execution failed for task '${task}'.`, "err"));
     steps.push(step(80, `> Compilation failed; ${problems.length} error(s). See the errors above.`, "err"), step(150, ""));
     steps.push(step(100, `BUILD FAILED in ${2 + problems.length}s`, "err"));
     return { steps, ok: false };
   }
-  steps.push(step(500, "> Task :processResources"), step(180, "> Task :classes"), step(300, "> Task :jar"));
+  if (lang === "java") steps.push(step(500, "> Task :processResources"), step(180, "> Task :classes"), step(300, "> Task :jar"));
+  else steps.push(step(700, "> Task :linkFrcUserProgramLinuxathenaReleaseExecutable"));
   return { steps, ok: true };
 }
 
+// RobotPy has no compile step: it checks the files, then copies them to the robot.
+function planPython(kind, files) {
+  const problems = compileProblems(files, "python");
+  if (problems.length) {
+    const steps = problems.slice(0, 6).map((p) => step(150, `  File "${p.path}", line ${p.line}\nSyntaxError: ${p.message}`, "err"));
+    steps.push(step(200, kind === "deploy" ? "ERROR: tests failed, not deploying" : "FAILED", "err"));
+    return { steps, result: { type: kind, ok: false } };
+  }
+  const steps = [step(300, "Running tests..."), step(700, "All tests passed", "ok")];
+  if (kind === "build") return { steps, result: { type: "build", ok: true } };
+  steps.push(
+    step(500, `Connecting to robot at ${ROBORIO_HOST} ...`, "dim"),
+    step(500, "Copying robot code", "dim"),
+    step(600, "Restarting robot code", "dim"),
+    step(500, "SUCCESS: Deploy was successful!", "ok"),
+  );
+  return { steps, result: { type: "deploy", ok: true, topics: findDashboardTopics(files, "python"), at: Date.now() } };
+}
+
 // Returns { steps, clear?, result? } for a command line.
-export function planCommand(line, files) {
+export function planCommand(line, files, lang = "java") {
+  const robotpy = line.match(/^python -m robotpy (test|deploy)$/);
+  if (robotpy) return planPython(robotpy[1] === "test" ? "build" : "deploy", files);
   const cmd = line.trim().replace(/^\.\//, "").replace(/^\.\\/, "");
   if (!cmd) return { steps: [] };
   if (cmd === "clear") return { steps: [], clear: true };
@@ -82,7 +108,7 @@ export function planCommand(line, files) {
   if (task === "simulateJava") return { steps: [step(200, "Simulation is not available in this practice environment. Use deploy.", "err")] };
   if (task !== "build" && task !== "deploy") return { steps: [step(100, `FAILURE: Task '${task}' not found in root project 'robot'.`, "err")] };
 
-  const built = buildSteps(files);
+  const built = buildSteps(files, lang);
   if (!built.ok) return { steps: built.steps, result: { type: task, ok: false } };
 
   const steps = [...built.steps];
@@ -90,14 +116,15 @@ export function planCommand(line, files) {
     steps.push(step(250, "> Task :build"), step(120, ""), step(80, "BUILD SUCCESSFUL in 6s", "ok"), step(40, "4 actionable tasks: 4 executed", "dim"));
     return { steps, result: { type: "build", ok: true } };
   }
-  const topics = findDashboardTopics(files);
+  const topics = findDashboardTopics(files, lang);
+  const artifact = lang === "cpp" ? "frcCpp" : "frcJava";
   steps.push(
     step(300, "> Task :discoverroborio"),
     step(500, `Searching for roboRIO at ${ROBORIO_HOST} ...`, "dim"),
     step(400, "Found roboRIO at 10.0.0.2", "dim"),
-    step(250, "> Task :deployfrcJava"),
-    step(500, "Deploying frcJava to roborio", "dim"),
-    step(600, "  uploading frcUserProgram.jar", "dim"),
+    step(250, `> Task :deploy${artifact}`),
+    step(500, `Deploying ${artifact} to roborio`, "dim"),
+    step(600, lang === "cpp" ? "  uploading frcUserProgram" : "  uploading frcUserProgram.jar", "dim"),
     step(500, "  restarting robot code", "dim"),
     step(700, "Deploy Success!", "ok"),
     step(150, "> Task :deploy"),
