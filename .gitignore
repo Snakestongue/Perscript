@@ -16,6 +16,7 @@ BACKEND/.agents
 BACKEND/.claude
 BACKEND/.cursor
 BACKEND/.devin
+FRONTEND/src/mocks/lab-desktop/project-cpp/.gradle
 dist
 dist-ssr
 *.local
