@@ -65,17 +65,18 @@ Users are encouraged to actively solve problems and apply what they've learned i
 **How to use it**
 
 1. Navigate to the Programming section in the header.
-2. Browse the available programming challenges using the sidebar on the left.
+2. Browse the programming challenges in the problems section, or get started on the first one!
 3. Select a problem that interests you.
-4. Select your programming language using the sidebar on the left.
+4. Select your programming language using the dropdown on the upper right.
 5. Read the problem description and understand the expected behavior.
 6. Write your solution in the integrated editor.
-7. Work through the problem, test your understanding, and refine your implementation.
-8. Click Run Checks to see if you're code passed.
+7. Click Run Checks to see if you're code passed.
+8. Use AI Assist if you're stuck!
 9. Sign in to save your progress.
 
+![Live Programming Interface](README-PIC/Problem.png)
 
-![Live Programming Interface](README-PIC/Outtake.png)
+![Live Programming Interface](README-PIC/Program.png)
 
 ---
 
@@ -133,47 +134,52 @@ The Robot Lab introduces users to different parts of the FRC programming workflo
 
 The purpose of this lab is to help bridge the gap between learning programming concepts and understanding how those concepts fit into an actual FRC programming environment.
 
+*Robot Lab is now supported in all 3 languages*
 
 ## 3. Debugging Practice
 
-Debugging is an essential programming skill. Being able to recognize errors and understand unexpected behavior is as important as writing a program from scratch.
+Debugging is an essential programming skill. Being able to recognize errors and correct incorrect code is just as important as writing a program from scratch especially on competition day.
 
-Perscript includes **60 multiple-choice debugging questions** across three programming languages.
-
-**Available Languages**
-
-- Java
-- Python
-- C++
 
 **Question Types**
 
-There are two main types of questions:
+There are three types of debugging challenges:
 
-**1. Find the Error**
+**1. Multiple Choice**
 
-You are presented with a code snippet and must identify the error.
+Answer multiple-choice questions that test your understanding of programming concepts, common errors, syntax, logic, and code behavior.
 
-Questions may test your understanding of syntax, logic and common mistakes.
+![Debug MCQ](README-PIC/DebugMC.png)
 
-**2. Predict the Output**
 
-You are given a code snippet and must determine what the program will do.
+**2. Find the Error**
 
-These questions require you to trace program execution, understand variables and control flow, and predict how the code behaves.
+You are presented with a code snippet and must identify the specific line containing an error.
 
-**How to use it**
+These questions challenge you to read code carefully, recognize mistakes, and understand why certain lines cause problems.
+
+![Find the line](README-PIC/DebugFindLine.png)
+
+
+**3. Fix the Code**
+
+You are given a code snippet containing one or more errors and must edit the code directly to correct it.
+
+This mode provides hands-on debugging practice, allowing you to apply your knowledge by identifying and fixing issues yourself.
+
+![Fix the code](README-PIC/DebugFixCode.png)
+
+**How to Use It**
 
 1. Navigate to Debugging.
 2. Choose a programming language.
-3. Select a difficulty: Easy, Medium or Hard
-4. Read the code snippet carefully.
-5. Determine whether the question is asking you to find an error or predict the program's behavior.
-6. Select your answer.
-7. Use incorrect answers as an opportunity to revisit concepts you may not fully understand.
+3. Select a difficulty: Easy, Medium, or Hard.
+4. Choose a debugging challenge type.
+5. Read the code and instructions carefully.
+6. Submit your answer or corrected code, depending on the challenge type.
+7. Use incorrect answers as an opportunity to revisit concepts and strengthen your understanding.
 
-![Debugging Interface](README-PIC/Debug.png)
-
+*All parts of debugging is now supported with the login system, and can save your progress*
 
 ## 4. Reference
 
@@ -199,7 +205,7 @@ The Daily Challenge provides a new live programming problem every day, giving us
 4. Work through the challenge in the live editor.
 5. Try to solve the problem independently.
 
-![Daily Challenge Interface](README-PIC/DC.png)
+![Daily Challenge Interface](README-PIC/DailyChallenge.png)
 
 ---
 
@@ -267,7 +273,7 @@ This section provides a quick introduction for someone visiting Perscript for th
 
 Visit the website and navigate through the available sections.
 
-![Perscript Homepage](README-PIC/Home.png)
+![Perscript Homepage](README-PIC/Homepage.png)
 
 ### Step 2 — Choose a Learning Section
 
