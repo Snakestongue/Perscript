@@ -102,8 +102,21 @@ function Guide({ lang, setLang, lessons, lessonId, setLessonId, unlocked, steps,
         <p className="text-[11px] uppercase tracking-wider text-slate-500">Robot Lab</p>
         <div className="mt-1 flex gap-1" role="group" aria-label="Robot language">
           {Object.values(LANGUAGES).map((l) => (
-            <button key={l.id} type="button" aria-pressed={l.id === lang} onClick={() => setLang(l.id)}
-              className={`flex-1 rounded-[0.45rem] border px-2 py-1 text-xs font-bold transition-colors duration-150 ${l.id === lang ? "border-[#7AADFF] bg-[#7AADFF]/20 text-white" : "border-white/[0.39] text-slate-300 hover:border-white/60 hover:bg-white/5"}`}>
+            <button
+              key={l.id}
+              type="button"
+              aria-pressed={l.id === lang}
+              onClick={() => setLang(l.id)}
+              className={`flex-1 min-h-[2rem] inline-flex items-center 
+                justify-center rounded-[0.45rem] border px-[0.9rem] 
+                text-xs font-bold whitespace-nowrap cursor-pointer 
+                transition-[transform,color,background-color,border-color] 
+                my-2
+                duration-150 ease-out ${l.id === lang
+                  ? "border-[#7AADFF] bg-[#7AADFF] text-[#101820]"
+                  : "border-white/[0.39] bg-transparent text-slate-300 hover:border-[#7AADFF] hover:bg-[#7AADFF] hover:text-[#101820]"
+                }`}
+            >
               {l.label}
             </button>
           ))}
