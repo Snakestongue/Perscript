@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { lazy, Suspense, useState } from "react";
 import { MotionConfig } from "motion/react";
 
@@ -20,6 +20,17 @@ const Daily = lazy(() => import("./SideFiles/Daily.jsx"));
 const Tune = lazy(() => import("./SideFiles/Tune.jsx"));
 const LabDesktop = lazy(() => import("./mocks/lab-desktop/index.jsx"));
 
+
+// The Robot Lab fills the screen, so the site header and nav would sit on top of it.
+function SiteChrome() {
+  if (useLocation().pathname.startsWith("/lab")) return null;
+  return (
+    <>
+      <Header />
+      <Nav />
+    </>
+  );
+}
 
 function RoutesPage() {
   const [team, setTeam] = useState(() => !localStorage.getItem("teamNumber"));
@@ -52,8 +63,7 @@ function RoutesPage() {
       {team && <TeamModal onSubmit={handleSubmit} />}
       <MotionConfig reducedMotion="user">
         <div className="app-content" inert={team ? true : undefined} aria-hidden={team ? "true" : undefined}>
-          <Header />
-          <Nav />
+          <SiteChrome />
           <Suspense fallback={<main className="route-loading" aria-live="polite">Loading practice tools…</main>}>
             <Routes>
               <Route path="/" element={<App />} />

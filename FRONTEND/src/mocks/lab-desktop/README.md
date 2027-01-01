@@ -8,7 +8,9 @@ Visual Studio Code and the Elastic dashboard (PathPlanner is wired in as an opti
 | `index.jsx` | The desktop: window manager (drag, resize, minimize, maximize, close), taskbar, robot status, full screen. |
 | `VsCode.jsx` | Mini VS Code: file explorer, tabs, the site's Monaco editor with the Java autocomplete / hover / syntax checks, and a terminal. |
 | `gradle.js` | A pretend `./gradlew`: nothing is compiled or sent anywhere. It lints the Java files, prints GradleRIO-style output, and reports which `SmartDashboard.put*` topics a deploy would publish. |
-| `project/` | The practice robot project. Real files, loaded with `import.meta.glob`, so adding or editing a file here changes the student's project. |
+| `languages.js` | What differs between Java, C++ and Python: project, lesson files, code detection, build commands and hints. |
+| `project/`, `project-cpp/`, `project-python/` | The practice robot projects. PathPlanner files live in `project/` and are shared. |
+| Project files | Real files, loaded with `import.meta.glob`, so adding or editing a file here changes the student's project. |
 
 ## Deploy to the dashboard
 

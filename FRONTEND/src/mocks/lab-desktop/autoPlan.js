@@ -1,6 +1,8 @@
 // Turns the files PathPlanner holds (autos and paths, as JSON text) into a plan a simulated robot
 // can run: a list of points to drive through and commands to fire along the way. Also reads the
-// student's Java for the commands it registers and the autos it asks for.
+// student's code for the commands it registers and the autos it asks for.
+
+import { LANGUAGES } from "./languages.js";
 
 const SAMPLES_PER_SEGMENT = 24;
 
@@ -89,29 +91,20 @@ export function describeProject(project) {
   return { autos, paths: Object.keys(project.paths || {}) };
 }
 
-// NamedCommands.registerCommand("runIntake", ...) in the Java sources.
-export function findRegisteredCommands(files) {
+// Every name passed to one of `calls` in the robot code of that language, comments ignored.
+function findCalls(files, lang, calls) {
+  const L = LANGUAGES[lang];
   const found = new Set();
   for (const [path, code] of Object.entries(files)) {
-    if (!path.endsWith(".java")) continue;
-    const text = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
-    for (const m of text.matchAll(/NamedCommands\s*\.\s*registerCommand\s*\(\s*"([^"]+)"/g)) found.add(m[1]);
+    if (!L.isSource(path)) continue;
+    const text = L.stripComments(code);
+    for (const call of calls) for (const m of text.matchAll(call)) found.add(m[1]);
   }
   return [...found];
 }
 
-// new PathPlannerAuto("X") / AutoBuilder.buildAuto("X") in the Java sources.
-export function findAutoRefs(files) {
-  const found = new Set();
-  for (const [path, code] of Object.entries(files)) {
-    if (!path.endsWith(".java")) continue;
-    const text = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
-    for (const m of text.matchAll(/new\s+PathPlannerAuto\s*\(\s*"([^"]+)"/g)) found.add(m[1]);
-    for (const m of text.matchAll(/AutoBuilder\s*\.\s*buildAuto\s*\(\s*"([^"]+)"/g)) found.add(m[1]);
-  }
-  return [...found];
-}
+// NamedCommands registerCommand("runIntake", ...) calls.
+export const findRegisteredCommands = (files, lang = "java") => findCalls(files, lang, LANGUAGES[lang].registerCalls);
 
-export function usesAutoChooser(files) {
-  return Object.entries(files).some(([p, c]) => p.endsWith(".java") && /AutoBuilder\s*\.\s*buildAutoChooser\s*\(/.test(c.replace(/\/\/[^\n]*/g, "")));
-}
+// PathPlannerAuto("X") / buildAuto("X") calls.
+export const findAutoRefs = (files, lang = "java") => findCalls(files, lang, LANGUAGES[lang].autoCalls);

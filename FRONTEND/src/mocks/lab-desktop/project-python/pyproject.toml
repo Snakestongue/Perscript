@@ -1,0 +1,4 @@
+[tool.robotpy]
+robotpy_version = "2026.2.2"
+components = ["commands2"]
+requires = ["robotpy-pathplannerlib", "phoenix6"]

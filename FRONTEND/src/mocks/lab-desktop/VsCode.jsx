@@ -6,11 +6,11 @@ import Editor from "@monaco-editor/react";
 import { registerJavaIntelliSense, attachJavaHelpers } from "../../lang/javaProvider.js";
 import { attachLint } from "../../codeLint.js";
 import { planCommand } from "./gradle.js";
+import { LANGUAGES } from "./languages.js";
 
 const KIND_CLASS = { out: "text-[#cccccc]", dim: "text-[#8b8b8b]", err: "text-[#f14c4c]", ok: "text-[#23d18b]", cmd: "text-[#e5e5e5]" };
-const COMMANDS = { build: "./gradlew build", deploy: "./gradlew deploy" };
 
-const langOf = (path) => (path.endsWith(".java") ? "java" : path.endsWith(".json") || path.endsWith(".path") || path.endsWith(".auto") ? "json" : path.endsWith(".md") ? "markdown" : path.endsWith(".gradle") ? "java" : "plaintext");
+const langOf = (path) => (path.endsWith(".java") ? "java" : /\.(cpp|h)$/.test(path) ? "cpp" : path.endsWith(".py") ? "python" : path.endsWith(".json") || path.endsWith(".path") || path.endsWith(".auto") ? "json" : path.endsWith(".md") ? "markdown" : path.endsWith(".gradle") ? "java" : "plaintext");
 
 function buildTree(paths) {
   const root = { name: "", path: "", children: [] };
@@ -78,11 +78,14 @@ function OutputPanel({ lines, busy }) {
   );
 }
 
-export default function VsCode({ files, setFile, resetProject, onDeploy, onResult, onOpenFile, onCursor, editable = () => true, lessonFile = null, deployEnabled = true, deployBlockedReason = "", scale = 1 }) {
+const LABELS = { java: "Java", cpp: "C++", python: "Python" };
+
+export default function VsCode({ lang = "java", modelRoot = "", files, setFile, resetProject, onDeploy, onResult, onOpenFile, onCursor, editable = () => true, lessonFile = null, deployEnabled = true, deployBlockedReason = "", scale = 1 }) {
   const paths = useMemo(() => Object.keys(files), [files]);
   const tree = useMemo(() => buildTree(paths), [paths]);
   const first = lessonFile ?? paths[0];
-  const [open, setOpen] = useState(() => new Set(["src", "src/main", "src/main/java", "src/main/java/frc", "src/main/java/frc/robot", "src/main/java/frc/robot/subsystems"]));
+  // Start with every folder that holds robot code opened.
+  const [open, setOpen] = useState(() => new Set(paths.filter((p) => LANGUAGES[lang].isSource(p)).flatMap((p) => p.split("/").slice(0, -1).map((_, i, parts) => parts.slice(0, i + 1).join("/")))));
   const [tabs, setTabs] = useState([first]);
   const [active, setActive] = useState(first);
   const [cursor, setCursor] = useState({ line: 1, col: 1 });
@@ -115,8 +118,8 @@ export default function VsCode({ files, setFile, resetProject, onDeploy, onResul
   const run = useCallback((kind) => {
     if (busy) return;
     if (kind === "deploy" && !deployEnabled) { say(deployBlockedReason || "Finish the earlier steps before deploying."); return; }
-    const command = COMMANDS[kind];
-    const plan = planCommand(command, filesRef.current);
+    const command = kind === "build" ? LANGUAGES[lang].build.command : LANGUAGES[lang].deployCommand;
+    const plan = planCommand(command, filesRef.current, lang);
     setBusy(true);
     setLines([{ text: ` *  Executing task: ${command}`, kind: "cmd" }, { text: "", kind: "out" }]);
     let t = 0;
@@ -129,7 +132,7 @@ export default function VsCode({ files, setFile, resetProject, onDeploy, onResul
       if (plan.result) onResult?.(plan.result);
       if (plan.result?.type === "deploy" && plan.result.ok) onDeploy(plan.result);
     }, t + 50));
-  }, [busy, deployEnabled, deployBlockedReason, onDeploy, onResult, say]);
+  }, [busy, lang, deployEnabled, deployBlockedReason, onDeploy, onResult, say]);
 
   const onKeyDown = (e) => {
     if (e.shiftKey && e.key === "F5") { e.preventDefault(); run("deploy"); }
@@ -172,7 +175,7 @@ export default function VsCode({ files, setFile, resetProject, onDeploy, onResul
               {menu && (
                 <div role="menu" className="absolute right-1 top-full z-20 mt-1 w-64 overflow-hidden rounded border border-[#454545] bg-black py-1 text-[12px] shadow-xl">
                   <div className="px-3 py-1 text-[10px] uppercase tracking-wide text-[#8b8b8b]">WPILib</div>
-                  <button role="menuitem" type="button" disabled={busy} className="flex w-full items-center justify-between px-3 py-1.5 text-left hover:bg-[#04395e] disabled:opacity-50 !cursor-pointer" onClick={() => { setMenu(false); run("build"); }}><span>Build Robot Code</span></button>
+                  <button role="menuitem" type="button" disabled={busy} className="flex w-full items-center justify-between px-3 py-1.5 text-left hover:bg-[#04395e] disabled:opacity-50 !cursor-pointer" onClick={() => { setMenu(false); run("build"); }}><span>{LANGUAGES[lang].build.label}</span></button>
                   <button role="menuitem" type="button" disabled={busy} className={`flex w-full items-center justify-between px-3 py-1.5 text-left hover:bg-[#04395e] disabled:opacity-50 !cursor-pointer ${deployEnabled ? "" : "text-[#6b6b6b]"}`} onClick={() => { setMenu(false); run("deploy"); }}><span>Deploy Robot Code</span><span className="text-[10px] text-[#8b8b8b]">⇧F5</span></button>
                   <button role="menuitem" type="button" disabled className="flex w-full items-center justify-between px-3 py-1.5 text-left text-[#6b6b6b] !cursor-pointer"><span>Simulate Robot Code</span><span className="text-[10px]">not here</span></button>
                 </div>
@@ -183,7 +186,7 @@ export default function VsCode({ files, setFile, resetProject, onDeploy, onResul
             {active ? (
               <Editor
                 height="100%"
-                path={active}
+                path={`${modelRoot}${active}`}
                 language={langOf(active)}
                 value={files[active]}
                 onChange={(v) => { if (canEdit) setFile(active, v ?? ""); }}
@@ -223,7 +226,7 @@ monaco.editor.setTheme("vscode-black");
       </div>
       <div className="flex shrink-0 items-center justify-between bg-[#007acc] px-3 py-0.5 text-[11px] text-white" style={z}>
         <span>⎇ main</span>
-        <span>{active ? `${canEdit ? "" : "Read-only   "}Ln ${cursor.line}, Col ${cursor.col}   ${langOf(active) === "java" ? "Java" : langOf(active)}` : ""}</span>
+        <span>{active ? `${canEdit ? "" : "Read-only   "}Ln ${cursor.line}, Col ${cursor.col}   ${LABELS[langOf(active)] ?? langOf(active)}` : ""}</span>
       </div>
       {notice && <div role="status" className="pointer-events-none absolute bottom-12 left-1/2 z-30 max-w-[85%] -translate-x-1/2 rounded bg-[#3c3c3c] px-3 py-1.5 text-center text-[12px] text-white shadow-lg">{notice}</div>}
     </div>
